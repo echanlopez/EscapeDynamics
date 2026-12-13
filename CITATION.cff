@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "EscapeDynamics: Escape Dynamics of Rydberg Atoms in Dielectric and Topological-Insulator Cavities"
+version: 1.0.0
+date-released: 2026-12-13
+license: MIT
+repository-code: "https://github.com/echanlopez/EscapeDynamics"
+authors:
+  - family-names: "Chan-López"
+    given-names: "Ramón Eduardo"
+    orcid: "https://orcid.org/0009-0003-7712-7907"
+    affiliation: "SECIHTI-DACB-UJAT"
+  - family-names: "Martín-Ruiz"
+    given-names: "José Alberto"
+    affiliation: "ICN-UNAM, C3-UNAM"
+preferred-citation:
+  type: article
+  title: "Dynamics of a Rydberg hydrogen atom near a topologically insulating surface"
+  authors:
+    - family-names: "Martín-Ruiz"
+      given-names: "A."
+    - family-names: "Chan-López"
+      given-names: "E."
+  journal: "EPL"
+  volume: 119
+  start: 53001
+  year: 2017
+  doi: "10.1209/0295-5075/119/53001"

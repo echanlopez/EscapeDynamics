@@ -1,0 +1,1133 @@
+Notebook[{Cell[CellGroupData[{Cell["FiniteTimeLyapunov", "ObjectName", 
+      CellID -> 158389257, ExpressionUUID -> 
+       "3899b322-3334-1247-98bc-050b1caeda8f"], 
+     Cell[TextData[{Cell["   ", "ModInfo", ExpressionUUID -> 
+          "6d4a6a3d-1bca-2445-802d-ec89358926bd"], 
+        Cell[BoxData[RowBox[{ButtonBox["FiniteTimeLyapunov", 
+             BaseStyle -> "Link", ButtonData -> 
+              "paclet:EChanLopez/EscapeDynamics/ref/FiniteTimeLyapunov"], 
+            RowBox[{"[", RowBox[{"model", ",", " ", "states"}], "]"}]}]], 
+         "InlineFormula", ExpressionUUID -> 
+          "f87ff16c-e23e-1043-9be3-aeae1a75a25f"], " \[LineSeparator]", "inte\
+grates each state together with a tangent vector and gives the  finite-time \
+maximal Lyapunov exponent per unit of physical time at ", 
+        Cell[BoxData[StyleBox["T", "TI"]], "InlineFormula", 
+         ExpressionUUID -> "0b5a16ae-00d1-794f-801a-c5ea5d227e4e"], 
+        " and at ", Cell[BoxData[StyleBox["T", "TI"]], "InlineFormula", 
+         ExpressionUUID -> "2649d83d-521d-ed4f-b3e0-3f6a37997fb1"], 
+        "/2, the escape outcome and a regular or chaotic classification."}], 
+      "Usage", CellID -> 52703984, ExpressionUUID -> 
+       "c855a4ea-98df-fb48-845b-42bf25c783d2"], 
+     Cell[TextData[{"The tangent vector obeys ", 
+        Cell[BoxData[FormBox[RowBox[{SuperscriptBox["\[Delta]", "\[Prime]", 
+              MultilineFunction -> None], "=", RowBox[{"J", " ", 
+               "\[Delta]"}]}], TraditionalForm]], "InlineMath"], ", with ", 
+        Cell[BoxData[FormBox["J", TraditionalForm]], "InlineMath"], " the \
+Jacobian of the flow; it is renormalized after every step and the logarithms \
+of its growth are accumulated. The exponent is ", 
+        Cell[BoxData[FormBox[RowBox[{RowBox[{"\[Lambda]", "(", "t", ")"}], 
+             "=", FractionBox[RowBox[{"S", "(", "t", ")"}], "t"]}], 
+           TraditionalForm]], "InlineMath"], ", with ", 
+        Cell[BoxData[FormBox["t", TraditionalForm]], "InlineMath"], 
+        " the physical time."}], "Notes", CellID -> 175304866, 
+      ExpressionUUID -> "37eac77e-4920-b34e-b3af-37e62877a625"], 
+     Cell[TextData[{"An orbit that stays up to the maximal time ", 
+        Cell[BoxData[FormBox["T", TraditionalForm]], "InlineMath"], 
+        " is classified as \"Chaotic\" when ", 
+        Cell[BoxData[FormBox[RowBox[{"\[Lambda]", "(", "T", ")"}], 
+           TraditionalForm]], "InlineMath"], 
+        " exceeds \"ExponentFloor\" (0.02) and ", 
+        Cell[BoxData[FormBox[FractionBox[RowBox[{"\[Lambda]", "(", "T", 
+              ")"}], RowBox[{"\[Lambda]", "(", FractionBox["T", "2"], ")"}]], 
+           TraditionalForm]], "InlineMath"], 
+        " exceeds \"RatioThreshold\" (0.75). For a regular orbit ", 
+        Cell[BoxData[FormBox[RowBox[{"\[Lambda]", "(", "t", ")"}], 
+           TraditionalForm]], "InlineMath"], " decays like ", 
+        Cell[BoxData[FormBox[FractionBox[RowBox[{"log", "(", "t", ")"}], 
+            "t"], TraditionalForm]], "InlineMath"], 
+        " and the ratio is close to ", 
+        Cell[BoxData[FormBox[FractionBox["1", "2"], TraditionalForm]], 
+         "InlineMath"], "."}], "Notes", CellID -> 481987425, 
+      ExpressionUUID -> "74bb1348-1b52-7143-8338-3a85b1f1a811"], 
+     Cell["Escaping orbits are classified as \"Escaped\", and orbits whose \
+energy error exceeds the tolerance as \"Failure\".", "Notes", 
+      CellID -> 286439584, ExpressionUUID -> 
+       "99483ce0-928a-a043-a095-a33fe684b68e"], Cell["Each result has the \
+keys \"ID\", \"InitialState\", \"Energy\", \"Status\", \"Channel\", \
+\"EscapeTime\", \"Lyapunov\", \"LyapunovHalf\", \"Time\", \"Classification\", \
+\"EnergyError\" and \"Steps\".", "Notes", CellID -> 627405280, 
+      ExpressionUUID -> "d62357a5-aab2-7f4d-8318-9c301ed558ef"], 
+     Cell[TextData[{"The options are those of EscapeDynamics, with \
+\"MaxTime\" -> 200. and \"MaxSteps\" -> ", 
+        Cell[BoxData[FormBox[SuperscriptBox["10", "8"], TraditionalForm]], 
+         "InlineMath"], ", plus \"RatioThreshold\" and \"ExponentFloor\". The \
+tangent integrator is compiled once per family and cached."}], "Notes", 
+      CellID -> 525380271, ExpressionUUID -> 
+       "3f9b8e81-109f-ae44-a9ba-1067d99006de"]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[TextData[{"See Also", Cell[BoxData[TemplateBox[
+           {"SeeAlso", Cell[BoxData[FrameBox[Cell[
+                "Insert links to any related reference (function) pages.", 
+                "MoreInfoText"], BaseStyle -> "IFrameBox"]], 
+             "MoreInfoTextOuter"]}, "MoreInfoOpenerButtonTemplate"]], 
+         ExpressionUUID -> "799d9d68-5860-9041-b8d0-38fce1bd29c5"]}], 
+      "SeeAlsoSection", CellID -> 104667249, ExpressionUUID -> 
+       "f1f04169-b30e-9b4f-8d30-c7538c52302c"], 
+     Cell[TextData[{Cell[BoxData[ButtonBox["LyapunovMap", 
+           BaseStyle -> "Link", ButtonData -> 
+            "paclet:EChanLopez/EscapeDynamics/ref/LyapunovMap"]], 
+         "InlineSeeAlsoFunction", TaggingRules -> {"PageType" -> "Function"}, 
+         ExpressionUUID -> "038af148-7677-644e-8a86-4eeda32f47b7"], 
+        StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"], 
+        Cell[BoxData[ButtonBox["ChaoticFraction", BaseStyle -> "Link", 
+           ButtonData -> 
+            "paclet:EChanLopez/EscapeDynamics/ref/ChaoticFraction"]], 
+         "InlineSeeAlsoFunction", TaggingRules -> {"PageType" -> "Function"}, 
+         ExpressionUUID -> "966b4da9-38de-c14a-984e-6d022959827a"], 
+        StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"], 
+        Cell[BoxData[ButtonBox["EscapeDynamics", BaseStyle -> "Link", 
+           ButtonData -> 
+            "paclet:EChanLopez/EscapeDynamics/ref/EscapeDynamics"]], 
+         "InlineSeeAlsoFunction", TaggingRules -> {"PageType" -> "Function"}, 
+         ExpressionUUID -> "67429f9f-4f6d-2646-a3c5-daa03c795e28"], 
+        StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"], 
+        Cell[BoxData[ButtonBox["HenonHeilesModel", BaseStyle -> "Link", 
+           ButtonData -> 
+            "paclet:EChanLopez/EscapeDynamics/ref/HenonHeilesModel"]], 
+         "InlineSeeAlsoFunction", TaggingRules -> {"PageType" -> "Function"}, 
+         ExpressionUUID -> "6687d2ca-287b-5046-8266-7f847eb82e74"]}], 
+      "SeeAlso", CellID -> 148428708, ExpressionUUID -> 
+       "384f3ee2-8f23-574e-99b2-a6a184e49d67"]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[TextData[{"Tech Notes", Cell[BoxData[TemplateBox[
+           {"TechNotes", Cell[BoxData[FrameBox[Cell[
+                "Insert links to related tech notes.", "MoreInfoText"], 
+               BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]}, 
+           "MoreInfoOpenerButtonTemplate"]], ExpressionUUID -> 
+          "990f77ea-8ca2-dc4a-b4e8-88006e8e8d4d"]}], "TechNotesSection", 
+      CellID -> 182000943, ExpressionUUID -> 
+       "92073848-2914-944c-8f26-9b40e6a3dd8f"], Cell["XXXX", "Tutorials", 
+      CellID -> 44435388, ExpressionUUID -> 
+       "17127e5c-e69c-284d-b40e-fe6cd643fbcc"]}, Open]], 
+  Cell[CellGroupData[{Cell["Related Guides", "MoreAboutSection", 
+      CellID -> 598720874, ExpressionUUID -> 
+       "4bb7f117-d095-9440-9e6f-7d6c1d0f8ddf"], 
+     Cell[TextData[ButtonBox["Escape Dynamics", BaseStyle -> "Link", 
+        ButtonData -> 
+         "paclet:EChanLopez/EscapeDynamics/guide/EscapeDynamics"]], 
+      "MoreAbout", CellID -> 314737712, ExpressionUUID -> 
+       "274f8b2f-028e-4e4a-ba88-348ceab6318e"]}, Open]], 
+  Cell[CellGroupData[{Cell[TextData[{"Related Links", 
+        Cell[BoxData[TemplateBox[{"RelatedLinks", 
+            Cell[BoxData[FrameBox[Cell[
+                "Insert links to any related page, including web pages.", 
+                "MoreInfoText"], BaseStyle -> "IFrameBox"]], 
+             "MoreInfoTextOuter"]}, "MoreInfoOpenerButtonTemplate"]], 
+         ExpressionUUID -> "3147c4aa-cf99-d14a-a9b2-54a7985286a9"]}], 
+      "RelatedLinksSection", CellID -> 374024582, ExpressionUUID -> 
+       "6332c88a-a5b4-1b49-aceb-db7ae4a46fe2"], Cell["XXXX", "RelatedLinks", 
+      CellID -> 888836790, ExpressionUUID -> 
+       "19fad5ff-447e-4144-9b07-7199164f8b74"]}, Open]], 
+  Cell[CellGroupData[{Cell[TextData[{"Examples Initialization", 
+        Cell[BoxData[TemplateBox[{"ExamplesInitialization", 
+            Cell[BoxData[FrameBox[Cell["Input that is to be evaluated before \
+any examples are run, e.g. \nNeeds[\[Ellipsis]].", "MoreInfoText"], 
+               BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]}, 
+           "MoreInfoOpenerButtonTemplate"]], ExpressionUUID -> 
+          "98fb1d74-b4d7-fd40-ac35-8a30c2fab4dd"]}], 
+      "ExamplesInitializationSection", CellID -> 998012812, 
+      ExpressionUUID -> "2cdfc198-80ce-5a4e-aef4-4f9295193753"], 
+     Cell[BoxData[RowBox[{"Needs", "[", "\"EChanLopez`EscapeDynamics`\"", 
+         "]"}]], "ExampleInitialization", CellID -> 880905486, 
+      ExpressionUUID -> "8a0706f7-9366-e142-bc67-c940b997a4fb"]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[InterpretationBox[GridBox[
+         {{StyleBox[RowBox[{"Basic", " ", "Examples"}], 
+            "PrimaryExamplesSection"], ButtonBox[RowBox[
+             {RowBox[{"More", " ", "Examples"}], " ", "\[RightTriangle]"}], 
+            BaseStyle -> "ExtendedExamplesLink", ButtonData :> 
+             "ExtendedExamples"]}}], $Line = 0; ]], "PrimaryExamplesSection", 
+      CellID -> 728299802, ExpressionUUID -> 
+       "bcd30733-296c-384e-a755-b127633fe88e"], 
+     Cell[TextData[
+       {"Two orbits of the H\[EAcute]non\[Dash]Heiles system at ", 
+        Cell[BoxData[FormBox[RowBox[{"E", "=", FractionBox["1", "8"]}], 
+           TraditionalForm]], "InlineMath"], 
+        ", one on a torus and one in the chaotic sea:"}], "ExampleText", 
+      CellID -> 417957540, ExpressionUUID -> 
+       "4f16d6a6-5a9a-2441-ac33-7a1af0ebb2cd"], 
+     Cell[CellGroupData[
+       {Cell[BoxData[{RowBox[{RowBox[{"h", "=", RowBox[{"HenonHeilesModel", 
+                 "[", "]"}]}], ";"}], "\n", RowBox[
+            {RowBox[{"fl", "=", RowBox[{"FiniteTimeLyapunov", "[", 
+                 RowBox[{"h", ",", RowBox[{RowBox[{"(", RowBox[{RowBox[
+                          {"SectionState", "[", RowBox[{"h", ",", FractionBox[
+                          "1", "8"], ",", "\"Y0\"", ",", "#1"}], "]"}], 
+                         "&"}], ")"}], "/@", RowBox[{"{", RowBox[
+                        {RowBox[{"{", RowBox[{"0.1`", ",", "0.`"}], "}"}], 
+                         ",", RowBox[{"{", RowBox[{RowBox[{"-", "0.2`"}], 
+                          ",", "0.3`"}], "}"}]}], "}"}]}], ",", RowBox[
+                    {"\"MaxTime\"", "\[Rule]", "400.`"}]}], "]"}]}], ";"}], 
+           "\n", RowBox[{"fl", "\[LeftDoubleBracket]", 
+             RowBox[{"All", ",", RowBox[{"{", RowBox[{"\"Lyapunov\"", ",", 
+                   "\"LyapunovHalf\"", ",", "\"Classification\""}], "}"}]}], 
+             "\[RightDoubleBracket]"}]}], "Input", CellLabel -> "In[1]:=", 
+         CellID -> 919570127, ExpressionUUID -> 
+          "be1b3165-ddf8-d74b-a8bd-e1d0dc605edd"], 
+        Cell[BoxData[RowBox[{"{", RowBox[{RowBox[{"\[LeftAssociation]", 
+                RowBox[{RowBox[{"\"Lyapunov\"", "\[Rule]", 
+                    "0.011141494707724171`"}], ",", RowBox[
+                   {"\"LyapunovHalf\"", "\[Rule]", "0.017980671970094286`"}], 
+                  ",", RowBox[{"\"Classification\"", "\[Rule]", 
+                    "\"Regular\""}]}], "\[RightAssociation]"}], ",", 
+              RowBox[{"\[LeftAssociation]", RowBox[{RowBox[{"\"Lyapunov\"", 
+                    "\[Rule]", "0.04544627367111325`"}], ",", RowBox[
+                   {"\"LyapunovHalf\"", "\[Rule]", "0.06199394435777556`"}], 
+                  ",", RowBox[{"\"Classification\"", "\[Rule]", 
+                    "\"Regular\""}]}], "\[RightAssociation]"}]}], "}"}]], 
+         "Output", CellLabel -> "Out[1]=", CellID -> 833227115, 
+         ExpressionUUID -> "d00295de-55d5-724e-b08d-13a641356965"]}, Open]], 
+     Cell["Above the escape energy the orbits leave through one of the three \
+exits:", "ExampleText", CellID -> 443396522, ExpressionUUID -> 
+       "7e25358a-c97e-ee46-a3b1-044b5a6a0882"], 
+     Cell[CellGroupData[
+       {Cell[BoxData[RowBox[{RowBox[{"FiniteTimeLyapunov", "[", 
+              RowBox[{"h", ",", RowBox[{RowBox[{"(", RowBox[{RowBox[
+                       {"SectionState", "[", RowBox[{"h", ",", FractionBox[
+                          "1", "5"], ",", "\"Y0\"", ",", "#1"}], "]"}], 
+                      "&"}], ")"}], "/@", RowBox[{"{", RowBox[
+                     {RowBox[{"{", RowBox[{"0.1`", ",", "0.1`"}], "}"}], ",", 
+                      RowBox[{"{", RowBox[{"0.2`", ",", "0.`"}], "}"}]}], 
+                    "}"}]}]}], "]"}], "\[LeftDoubleBracket]", 
+            RowBox[{"All", ",", RowBox[{"{", RowBox[{"\"Channel\"", ",", 
+                  "\"EscapeTime\"", ",", "\"Classification\""}], "}"}]}], 
+            "\[RightDoubleBracket]"}]], "Input", CellLabel -> "In[1]:=", 
+         CellID -> 900388813, ExpressionUUID -> 
+          "d43b2d81-2e4d-954a-a365-c2c643fb7a25"], 
+        Cell[BoxData[RowBox[{"{", RowBox[{RowBox[{"\[LeftAssociation]", 
+                RowBox[{RowBox[{"\"Channel\"", "\[Rule]", "\"Upper\""}], ",", 
+                  RowBox[{"\"EscapeTime\"", "\[Rule]", "5.24959864533057`"}], 
+                  ",", RowBox[{"\"Classification\"", "\[Rule]", 
+                    "\"Escaped\""}]}], "\[RightAssociation]"}], ",", 
+              RowBox[{"\[LeftAssociation]", RowBox[{RowBox[{"\"Channel\"", 
+                    "\[Rule]", "\"Upper\""}], ",", RowBox[{"\"EscapeTime\"", 
+                    "\[Rule]", "15.510003325042527`"}], ",", RowBox[
+                   {"\"Classification\"", "\[Rule]", "\"Escaped\""}]}], 
+                "\[RightAssociation]"}]}], "}"}]], "Output", 
+         CellLabel -> "Out[1]=", CellID -> 85029898, ExpressionUUID -> 
+          "9b52eaa3-a9d6-d144-8ac3-cef403c4fd79"]}, Open]]}, Open]], 
+  Cell[CellGroupData[{Cell[TextData[{"More Examples", 
+        Cell[BoxData[TemplateBox[{"MoreExamples", 
+            Cell[BoxData[FrameBox[Cell[
+                "Extended examples in standardized sections.", 
+                "MoreInfoText"], BaseStyle -> "IFrameBox"]], 
+             "MoreInfoTextOuter"]}, "MoreInfoOpenerButtonTemplate"]], 
+         ExpressionUUID -> "15471e57-50b2-f84e-a2b5-6dc2a35e32ad"]}], 
+      "ExtendedExamplesSection", CellTags -> "ExtendedExamples", 
+      CellID -> 993626786, ExpressionUUID -> 
+       "048af2ba-b035-1548-a8cd-e2213ac8c42d"], 
+     Cell[CellGroupData[{Cell[BoxData[InterpretationBox[Cell["Scope", 
+            "ExampleSection", ExpressionUUID -> 
+             "c62b81b5-0661-2642-aa1e-ad2760bae2b5"], $Line = 0; ]], 
+         "ExampleSection", CellID -> 978123979, ExpressionUUID -> 
+          "03c95c1a-e629-f743-941e-798ac9b405ea"], Cell["Orbits of a \
+dielectric cavity, built as a slab model whose compiled integrator carries \
+the tangent dynamics:", "ExampleText", CellID -> 904986154], 
+        Cell[BoxData[{RowBox[{RowBox[{"sd", "=", RowBox[{"RydbergSlabModel", 
+                 "[", RowBox[{RowBox[{"{", RowBox[{RowBox[{"{", RowBox[
+                          {"10", ",", "1", ",", "0"}], "}"}], ",", RowBox[
+                        {"{", RowBox[{"4", ",", "1", ",", "0"}], "}"}], ",", 
+                       RowBox[{"{", RowBox[{"5", ",", "1", ",", "0"}], 
+                         "}"}]}], "}"}], ",", RowBox[{"1", "/", "2"}], ",", 
+                   "1"}], "]"}]}], ";"}], "\n", 
+           RowBox[{RowBox[{"fl", "=", RowBox[{"FiniteTimeLyapunov", "[", 
+                 RowBox[{"sd", ",", RowBox[{"CavityInitialConditions", "[", 
+                     RowBox[{"sd", ",", RowBox[{"-", "0.5"}], ",", "6", ",", 
+                       "7"}], "]"}], ",", RowBox[{"\"MaxTime\"", "->", 
+                     "100."}], ",", RowBox[{"\"StepSize\"", "->", 
+                     "0.0025"}]}], "]"}]}], ";"}], "\n", 
+           RowBox[{"Lookup", "[", RowBox[{"fl", ",", RowBox[{"{", 
+                 RowBox[{"\"Classification\"", ",", "\"Lyapunov\""}], 
+                 "}"}]}], "]"}]}], "Input", CellLabel -> "In[1]:=", 
+         CellID -> 316374945], Cell[BoxData[RowBox[
+           {"{", RowBox[{RowBox[{"{", RowBox[{"\"Regular\"", ",", 
+                  "0.020342698265125476`"}], "}"}], ",", RowBox[{"{", 
+                RowBox[{"\"Escaped\"", ",", "6.8645107157226475`"}], "}"}], 
+              ",", RowBox[{"{", RowBox[{"\"Regular\"", ",", 
+                  "0.03179774646568266`"}], "}"}], ",", RowBox[{"{", 
+                RowBox[{"\"Regular\"", ",", "0.04244800501935237`"}], "}"}], 
+              ",", RowBox[{"{", RowBox[{"\"Regular\"", ",", 
+                  "0.04700123616946518`"}], "}"}], ",", RowBox[{"{", 
+                RowBox[{"\"Regular\"", ",", "0.033119759305795034`"}], 
+                "}"}]}], "}"}]], "Output", CellLabel -> "Out[1]=", 
+         CellID -> 253667337], Cell[BoxData[InterpretationBox[
+           Cell["\t", "ExampleDelimiter"], $Line = 0; ]], "ExampleDelimiter", 
+         CellID -> 791304778], Cell["A higher exponent floor classifies the \
+weakly chaotic orbit as regular:", "ExampleText", CellID -> 926570929], 
+        Cell[BoxData[{RowBox[{RowBox[{"h", "=", RowBox[{"HenonHeilesModel", 
+                 "[", "]"}]}], ";"}], "\n", RowBox[
+            {RowBox[{"fl", "=", RowBox[{"FiniteTimeLyapunov", "[", 
+                 RowBox[{"h", ",", RowBox[{RowBox[{RowBox[{"SectionState", 
+                         "[", RowBox[{"h", ",", RowBox[{"1", "/", "8"}], ",", 
+                          "\"Y0\"", ",", "#"}], "]"}], "&"}], "/@", 
+                     RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"0.1", ",", 
+                          "0."}], "}"}], ",", RowBox[{"{", RowBox[{RowBox[
+                          {"-", "0.2"}], ",", "0.3"}], "}"}]}], "}"}]}], ",", 
+                   RowBox[{"\"MaxTime\"", "->", "400."}], ",", RowBox[
+                    {"\"ExponentFloor\"", "->", "0.1"}]}], "]"}]}], ";"}], 
+           "\n", RowBox[{"Lookup", "[", RowBox[{"fl", ",", 
+               "\"Classification\""}], "]"}]}], "Input", 
+         CellLabel -> "In[2]:=", CellID -> 807973129], 
+        Cell[BoxData[RowBox[{"{", RowBox[{"\"Regular\"", ",", 
+              "\"Regular\""}], "}"}]], "Output", CellLabel -> "Out[2]=", 
+         CellID -> 672311598]}, Open]], 
+     Cell[BoxData[InterpretationBox[Cell["Generalizations & Extensions", 
+         "ExampleSection", ExpressionUUID -> 
+          "d9835e24-7326-cc4c-a1c5-48b7dc659823"], $Line = 0; ]], 
+      "ExampleSection", CellID -> 668194688, ExpressionUUID -> 
+       "9e85a787-4e66-fa43-89de-2d5732563f3d"], 
+     Cell[BoxData[InterpretationBox[Cell["Options", "ExampleSection", 
+         ExpressionUUID -> "0734a12f-b702-b541-b35f-762f13645080"], 
+        $Line = 0; ]], "ExampleSection", CellID -> 387602111, 
+      ExpressionUUID -> "19a49d93-81ca-fb49-ac21-5a33682d3956"], 
+     Cell[CellGroupData[{Cell[BoxData[InterpretationBox[Cell["Applications", 
+            "ExampleSection", ExpressionUUID -> 
+             "cd49380e-9e21-0745-8ee9-ee73b6356584"], $Line = 0; ]], 
+         "ExampleSection", CellID -> 491046763, ExpressionUUID -> 
+          "5bc7421c-cb31-5b42-9f02-540587ab8a40"], Cell["Follow the \
+convergence of the exponent of a chaotic and a regular orbit:", 
+         "ExampleText", CellID -> 593701163], 
+        Cell[BoxData[{RowBox[{RowBox[{"h", "=", RowBox[{"HenonHeilesModel", 
+                 "[", "]"}]}], ";"}], "\n", RowBox[
+            {RowBox[{"st", "=", RowBox[{RowBox[{RowBox[{"SectionState", "[", 
+                     RowBox[{"h", ",", RowBox[{"1", "/", "8"}], ",", 
+                       "\"Y0\"", ",", "#"}], "]"}], "&"}], "/@", 
+                 RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"0.1", ",", 
+                         "0."}], "}"}], ",", RowBox[{"{", RowBox[
+                        {RowBox[{"-", "0.2"}], ",", "0.3"}], "}"}]}], 
+                   "}"}]}]}], ";"}], "\n", RowBox[
+            {RowBox[{"curve", "=", RowBox[{"Transpose", "[", RowBox[
+                  {"Table", "[", RowBox[{RowBox[{"Lookup", "[", RowBox[
+                        {RowBox[{"FiniteTimeLyapunov", "[", RowBox[{"h", ",", 
+                          "st", ",", RowBox[{"\"MaxTime\"", "->", "t"}]}], 
+                          "]"}], ",", "\"Lyapunov\""}], "]"}], ",", 
+                     RowBox[{"{", RowBox[{"t", ",", "50.", ",", "1000.", ",", 
+                         "50."}], "}"}]}], "]"}], "]"}]}], ";"}], "\n", 
+           RowBox[{"ListLogLogPlot", "[", RowBox[{RowBox[{"Map", "[", 
+                 RowBox[{RowBox[{RowBox[{"Transpose", "[", RowBox[{"{", 
+                         RowBox[{RowBox[{"Range", "[", RowBox[{"50.", ",", 
+                          "1000.", ",", "50."}], "]"}], ",", "#"}], "}"}], 
+                       "]"}], "&"}], ",", "curve"}], "]"}], ",", RowBox[
+                {"Joined", "->", "True"}], ",", RowBox[{"PlotLegends", "->", 
+                 RowBox[{"{", RowBox[{"\"(0.1, 0)\"", ",", 
+                     "\"(-0.2, 0.3)\""}], "}"}]}], ",", RowBox[{"AxesLabel", 
+                 "->", RowBox[{"{", RowBox[{"\"T\"", ",", 
+                     "\"\[Lambda](T)\""}], "}"}]}]}], "]"}]}], "Input", 
+         CellLabel -> "In[1]:=", CellID -> 412260408], 
+        Cell[BoxData[TemplateBox[{GraphicsBox[{{}, InterpretationBox[{
+                TagBox[{{{}, {}, TagBox[{Hue[0.67, 0.6, 0.6], Directive[
+                      PointSize[0.012833333333333334], RGBColor[0.24, 0.6, 
+                       0.8], AbsoluteThickness[2]], LineBox[
+                      {{3.912023005428146, -2.9651668420663615}, 
+                       {4.605170185988092, -3.55253024792009}, 
+                       {5.0106352940962555, -3.9772630028697726}, 
+                       {5.298317366548036, -4.018457877439343}, 
+                       {5.521460917862246, -4.179634120535733}, 
+                       {5.703782474656201, -4.429137803114695}, 
+                       {5.857933154483459, -4.473747220352837}, 
+                       {5.991464547107982, -4.497078878643048}, 
+                       {6.1092475827643655, -4.613791558128107}, 
+                       {6.214608098422191, -4.840650399546906}, 
+                       {6.309918278226516, -4.884999006509355}, 
+                       {6.396929655216146, -4.883432727285457}, 
+                       {6.476972362889683, -4.99281189398338}, 
+                       {6.551080335043404, -5.231732879384583}, 
+                       {6.620073206530356, -5.145951099668595}, 
+                       {6.684611727667927, -5.145721074368229}, 
+                       {6.745236349484363, -5.258992529928489}, 
+                       {6.802394763324311, -5.43077904588274}, 
+                       {6.856461984594587, -5.370843428987479}, 
+                       {6.907755278982137, -5.376190343104906}}]}, 
+                    Annotation[#1, "Charting`Private`Tag#1"] & ], 
+                   TagBox[{Hue[0.9060679774997897, 0.6, 0.6], Directive[
+                      PointSize[0.012833333333333334], RGBColor[0.95, 0.627, 
+                       0.1425], AbsoluteThickness[2]], LineBox[
+                      {{3.912023005428146, -2.6793395439498875}, 
+                       {4.605170185988092, -3.0417796579307477}, 
+                       {5.0106352940962555, -2.8941290182711366}, 
+                       {5.298317366548036, -2.780718570356013}, 
+                       {5.521460917862246, -2.8374653337848024}, 
+                       {5.703782474656201, -2.89389076859828}, 
+                       {5.857933154483459, -2.9890184498880403}, 
+                       {5.991464547107982, -3.0912244491540544}, 
+                       {6.1092475827643655, -3.152233664783386}, 
+                       {6.214608098422191, -3.186756734437456}, 
+                       {6.309918278226516, -3.1171642207471337}, 
+                       {6.396929655216146, -3.083243566420266}, 
+                       {6.476972362889683, -3.121156713762433}, 
+                       {6.551080335043404, -3.1684298108113973}, 
+                       {6.620073206530356, -3.141428902730188}, 
+                       {6.684611727667927, -3.143230225373908}, 
+                       {6.745236349484363, -3.197337495519093}, 
+                       {6.802394763324311, -3.1608969087259497}, 
+                       {6.856461984594587, -3.1804421944964862}, 
+                       {6.907755278982137, -3.1541903429433287}}]}, 
+                    Annotation[#1, "Charting`Private`Tag#2"] & ]}}, 
+                 {"WolframDynamicHighlight", Association["Label" -> 
+                    {"XYLabel"}, "Ball" -> {"IndicatedBall"}]}], 
+                StyleBox[DynamicBox[(Charting`HighlightActionBox[
+                     "DynamicHighlight", {}, #HighlightElements, 
+                     #LayoutOptions, #Meta, Charting`HighlightActionFunction[
+                      "DynamicHighlight", {{{}, {}, Annotation[{Hue[0.67, 
+                          0.6, 0.6], Directive[PointSize[
+                          0.012833333333333334], RGBColor[0.24, 0.6, 0.8], 
+                          AbsoluteThickness[2]], Line[{{3.912023005428146, 
+                          -2.9651668420663615}, {4.605170185988092, 
+                          -3.55253024792009}, {5.0106352940962555, 
+                          -3.9772630028697726}, {5.298317366548036, 
+                          -4.018457877439343}, {5.521460917862246, 
+                          -4.179634120535733}, {5.703782474656201, 
+                          -4.429137803114695}, {5.857933154483459, 
+                          -4.473747220352837}, {5.991464547107982, 
+                          -4.497078878643048}, {6.1092475827643655, 
+                          -4.613791558128107}, {6.214608098422191, 
+                          -4.840650399546906}, {6.309918278226516, 
+                          -4.884999006509355}, {6.396929655216146, 
+                          -4.883432727285457}, {6.476972362889683, 
+                          -4.99281189398338}, {6.551080335043404, 
+                          -5.231732879384583}, {6.620073206530356, 
+                          -5.145951099668595}, {6.684611727667927, 
+                          -5.145721074368229}, {6.745236349484363, 
+                          -5.258992529928489}, {6.802394763324311, 
+                          -5.43077904588274}, {6.856461984594587, 
+                          -5.370843428987479}, {6.907755278982137, 
+                          -5.376190343104906}}]}, "Charting`Private`Tag#1"], 
+                        Annotation[{Hue[0.9060679774997897, 0.6, 0.6], 
+                          Directive[PointSize[0.012833333333333334], RGBColor[
+                          0.95, 0.627, 0.1425], AbsoluteThickness[2]], 
+                          Line[{{3.912023005428146, -2.6793395439498875}, 
+                          {4.605170185988092, -3.0417796579307477}, 
+                          {5.0106352940962555, -2.8941290182711366}, 
+                          {5.298317366548036, -2.780718570356013}, 
+                          {5.521460917862246, -2.8374653337848024}, 
+                          {5.703782474656201, -2.89389076859828}, 
+                          {5.857933154483459, -2.9890184498880403}, 
+                          {5.991464547107982, -3.0912244491540544}, 
+                          {6.1092475827643655, -3.152233664783386}, 
+                          {6.214608098422191, -3.186756734437456}, 
+                          {6.309918278226516, -3.1171642207471337}, 
+                          {6.396929655216146, -3.083243566420266}, 
+                          {6.476972362889683, -3.121156713762433}, 
+                          {6.551080335043404, -3.1684298108113973}, 
+                          {6.620073206530356, -3.141428902730188}, 
+                          {6.684611727667927, -3.143230225373908}, 
+                          {6.745236349484363, -3.197337495519093}, 
+                          {6.802394763324311, -3.1608969087259497}, 
+                          {6.856461984594587, -3.1804421944964862}, 
+                          {6.907755278982137, -3.1541903429433287}}]}, 
+                         "Charting`Private`Tag#2"]}}, Association[
+                       "HighlightElements" -> Association["Label" -> 
+                          {"XYLabel"}, "Ball" -> {"IndicatedBall"}], 
+                       "LayoutOptions" -> Association["PanelPlotLayout" -> 
+                          Association[], "PlotRange" -> {{3.785900596341898, 
+                          6.907755278982137}, {-5.646094801410329, 
+                          -2.6793395439498875}}, "Frame" -> {{False, False}, 
+                          {False, False}}, "AxesOrigin" -> 
+                          {3.785900596341898, -5.646094801410329}, 
+                         "ImageSize" -> {360, 360/GoldenRatio}, "Axes" -> 
+                          {True, True}, "LabelStyle" -> {}, "AspectRatio" -> 
+                          GoldenRatio^(-1), "DefaultStyle" -> {Directive[
+                          PointSize[0.012833333333333334], RGBColor[0.95, 
+                          0.627, 0.1425], AbsoluteThickness[2]], Directive[
+                          PointSize[0.012833333333333334], RGBColor[0.24, 
+                          0.6, 0.8], AbsoluteThickness[2]]}, 
+                         "HighlightLabelingFunctions" -> Association[
+                          "CoordinatesToolOptions" -> ({(Exp[#1] & )[#1[[
+                          1]]], (Exp[#1] & )[#1[[2]]]} & ), 
+                          "ScalingFunctions" -> {{Log, Exp}, {Log, Exp}}], 
+                         "Primitives" -> {}, "GCFlag" -> False], "Meta" -> 
+                        Association["DefaultHighlight" -> {"Dynamic", None}, 
+                         "Index" -> {}, "Function" -> ListLogLogPlot, 
+                         "GroupHighlight" -> False]]]] & )[Association[
+                    "HighlightElements" -> Association["Label" -> 
+                       {"XYLabel"}, "Ball" -> {"IndicatedBall"}], 
+                    "LayoutOptions" -> Association["PanelPlotLayout" -> 
+                       Association[], "PlotRange" -> {{3.785900596341898, 
+                         6.907755278982137}, {-5.646094801410329, 
+                         -2.6793395439498875}}, "Frame" -> {{False, False}, 
+                        {False, False}}, "AxesOrigin" -> {3.785900596341898, 
+                        -5.646094801410329}, "ImageSize" -> {360, 360/
+                         GoldenRatio}, "Axes" -> {True, True}, 
+                      "LabelStyle" -> {}, "AspectRatio" -> GoldenRatio^(-1), 
+                      "DefaultStyle" -> {Directive[PointSize[
+                          0.012833333333333334], RGBColor[0.95, 0.627, 
+                          0.1425], AbsoluteThickness[2]], Directive[PointSize[
+                          0.012833333333333334], RGBColor[0.24, 0.6, 0.8], 
+                         AbsoluteThickness[2]]}, 
+                      "HighlightLabelingFunctions" -> Association[
+                        "CoordinatesToolOptions" -> ({(Exp[#1] & )[#1[[1]]], 
+                          (Exp[#1] & )[#1[[2]]]} & ), "ScalingFunctions" -> 
+                         {{Log, Exp}, {Log, Exp}}], "Primitives" -> {}, 
+                      "GCFlag" -> False], "Meta" -> Association[
+                      "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, 
+                      "Function" -> ListLogLogPlot, "GroupHighlight" -> 
+                       False]]]], Selectable -> False]}, Annotation[
+                {{{}, {}, Annotation[{Hue[0.67, 0.6, 0.6], Directive[
+                     PointSize[0.012833333333333334], RGBColor[0.24, 0.6, 
+                      0.8], AbsoluteThickness[2]], Line[{{3.912023005428146, 
+                       -2.9651668420663615}, {4.605170185988092, 
+                       -3.55253024792009}, {5.0106352940962555, 
+                       -3.9772630028697726}, {5.298317366548036, 
+                       -4.018457877439343}, {5.521460917862246, 
+                       -4.179634120535733}, {5.703782474656201, 
+                       -4.429137803114695}, {5.857933154483459, 
+                       -4.473747220352837}, {5.991464547107982, 
+                       -4.497078878643048}, {6.1092475827643655, 
+                       -4.613791558128107}, {6.214608098422191, 
+                       -4.840650399546906}, {6.309918278226516, 
+                       -4.884999006509355}, {6.396929655216146, 
+                       -4.883432727285457}, {6.476972362889683, 
+                       -4.99281189398338}, {6.551080335043404, 
+                       -5.231732879384583}, {6.620073206530356, 
+                       -5.145951099668595}, {6.684611727667927, 
+                       -5.145721074368229}, {6.745236349484363, 
+                       -5.258992529928489}, {6.802394763324311, 
+                       -5.43077904588274}, {6.856461984594587, 
+                       -5.370843428987479}, {6.907755278982137, 
+                       -5.376190343104906}}]}, "Charting`Private`Tag#1"], 
+                  Annotation[{Hue[0.9060679774997897, 0.6, 0.6], Directive[
+                     PointSize[0.012833333333333334], RGBColor[0.95, 0.627, 
+                      0.1425], AbsoluteThickness[2]], Line[
+                     {{3.912023005428146, -2.6793395439498875}, 
+                      {4.605170185988092, -3.0417796579307477}, 
+                      {5.0106352940962555, -2.8941290182711366}, 
+                      {5.298317366548036, -2.780718570356013}, 
+                      {5.521460917862246, -2.8374653337848024}, 
+                      {5.703782474656201, -2.89389076859828}, 
+                      {5.857933154483459, -2.9890184498880403}, 
+                      {5.991464547107982, -3.0912244491540544}, 
+                      {6.1092475827643655, -3.152233664783386}, 
+                      {6.214608098422191, -3.186756734437456}, 
+                      {6.309918278226516, -3.1171642207471337}, 
+                      {6.396929655216146, -3.083243566420266}, 
+                      {6.476972362889683, -3.121156713762433}, 
+                      {6.551080335043404, -3.1684298108113973}, 
+                      {6.620073206530356, -3.141428902730188}, 
+                      {6.684611727667927, -3.143230225373908}, 
+                      {6.745236349484363, -3.197337495519093}, 
+                      {6.802394763324311, -3.1608969087259497}, 
+                      {6.856461984594587, -3.1804421944964862}, 
+                      {6.907755278982137, -3.1541903429433287}}]}, 
+                   "Charting`Private`Tag#2"]}}, Association[
+                 "HighlightElements" -> Association["Label" -> {"XYLabel"}, 
+                   "Ball" -> {"IndicatedBall"}], "LayoutOptions" -> 
+                  Association["PanelPlotLayout" -> Association[], 
+                   "PlotRange" -> {{3.785900596341898, 6.907755278982137}, 
+                     {-5.646094801410329, -2.6793395439498875}}, "Frame" -> 
+                    {{False, False}, {False, False}}, "AxesOrigin" -> 
+                    {3.785900596341898, -5.646094801410329}, "ImageSize" -> 
+                    {360, 360/GoldenRatio}, "Axes" -> {True, True}, 
+                   "LabelStyle" -> {}, "AspectRatio" -> GoldenRatio^(-1), 
+                   "DefaultStyle" -> {Directive[PointSize[
+                       0.012833333333333334], RGBColor[0.95, 0.627, 0.1425], 
+                      AbsoluteThickness[2]], Directive[PointSize[
+                       0.012833333333333334], RGBColor[0.24, 0.6, 0.8], 
+                      AbsoluteThickness[2]]}, "HighlightLabelingFunctions" -> 
+                    Association["CoordinatesToolOptions" -> ({(Exp[#1] & )[
+                         #1[[1]]], (Exp[#1] & )[#1[[2]]]} & ), 
+                     "ScalingFunctions" -> {{Log, Exp}, {Log, Exp}}], 
+                   "Primitives" -> {}, "GCFlag" -> False], "Meta" -> 
+                  Association["DefaultHighlight" -> {"Dynamic", None}, 
+                   "Index" -> {}, "Function" -> ListLogLogPlot, 
+                   "GroupHighlight" -> False]], "DynamicHighlight"]], 
+              {{}, {}}}, {DisplayFunction -> Identity, GridLines -> {None, 
+                None}, DisplayFunction -> Identity, PlotInteractivity :> 
+               True, DisplayFunction -> Identity, PlotInteractivity :> True, 
+              DisplayFunction -> Identity, DisplayFunction -> Identity, 
+              PlotInteractivity :> True, DefaultBaseStyle -> {"PlotGraphics", 
+                "Graphics"}, DisplayFunction -> Identity, 
+              PlotInteractivity :> True, DefaultBaseStyle -> {"PlotGraphics", 
+                "Graphics"}, AspectRatio -> NCache[GoldenRatio^(-1), 
+                0.6180339887498948], Axes -> {True, True}, AxesLabel -> {
+                FormBox[TagBox["\"T\"", HoldForm], TraditionalForm], 
+                FormBox[TagBox["\"\[Lambda](T)\"", HoldForm], 
+                 TraditionalForm]}, AxesOrigin -> {3.785900596341898, 
+                -5.646094801410329}, DisplayFunction :> Identity, 
+              Frame -> {{False, False}, {False, False}}, FrameLabel -> {
+                {None, None}, {None, None}}, FrameTicks -> {
+                {Charting`ScaledTicks[{Log, Exp}, {Log, Exp}, "Nice", 
+                  WorkingPrecision -> 15.954589770191003, RotateLabel -> 0], 
+                 Charting`ScaledFrameTicks[{Log, Exp}]}, 
+                {Charting`ScaledTicks[{Log, Exp}, {Log, Exp}, "Nice", 
+                  WorkingPrecision -> 15.954589770191003, RotateLabel -> 0], 
+                 Charting`ScaledFrameTicks[{Log, Exp}]}}, GridLines -> {None, 
+                None}, GridLinesStyle -> Directive[GrayLevel[0.5, 0.4]], 
+              Method -> {"AxisPadding" -> Scaled[0.02], 
+                "DefaultBoundaryStyle" -> Automatic, 
+                "DefaultGraphicsInteraction" -> {"Version" -> 1.2, 
+                  "TrackMousePosition" -> {True, False}, "Effects" -> 
+                   {"Highlight" -> {"ratio" -> 2}, "HighlightPoint" -> 
+                     {"ratio" -> 2}, "Droplines" -> {"freeformCursorMode" -> 
+                       True, "placement" -> {"x" -> "All", "y" -> "None"}}}}, 
+                "DefaultMeshStyle" -> AbsolutePointSize[6], 
+                "DefaultPlotStyle" -> {Directive[RGBColor[0.24, 0.6, 0.8], 
+                   AbsoluteThickness[2]], Directive[RGBColor[0.95, 0.627, 
+                    0.1425], AbsoluteThickness[2]], Directive[RGBColor[0.455, 
+                    0.7, 0.21], AbsoluteThickness[2]], Directive[RGBColor[
+                    0.922526, 0.385626, 0.209179], AbsoluteThickness[2]], 
+                  Directive[RGBColor[0.578, 0.51, 0.85], AbsoluteThickness[
+                    2]], Directive[RGBColor[0.772079, 0.431554, 0.102387], 
+                   AbsoluteThickness[2]], Directive[RGBColor[0., 0.6, 0.6], 
+                   AbsoluteThickness[2]], Directive[RGBColor[0.9, 0.36, 
+                    0.684], AbsoluteThickness[2]], Directive[RGBColor[0.56, 
+                    0.7, 0.], AbsoluteThickness[2]], Directive[RGBColor[0.9, 
+                    0.54, 0.], AbsoluteThickness[2]], Directive[RGBColor[
+                    0.585, 0.5976, 0.9], AbsoluteThickness[2]], Directive[
+                   RGBColor[0.9, 0.45, 0.45], AbsoluteThickness[2]], 
+                  Directive[RGBColor[0.7632186717367253, 0.8174402144034898, 
+                    0.], AbsoluteThickness[2]], Directive[RGBColor[
+                    0.8554632469481959, 0.24885384718327969, 
+                    0.833405387394855], AbsoluteThickness[2]], Directive[
+                   RGBColor[0.032972823413648836, 0.7396719749139476, 
+                    0.534700104525218], AbsoluteThickness[2]]}, 
+                "DomainPadding" -> Scaled[0.02], "PointSizeFunction" -> 
+                 "SmallPointSize", "RangePadding" -> Scaled[0.05], 
+                "OptimizePlotMarkers" -> True, "IncludeHighlighting" -> 
+                 Automatic, "HighlightStyle" -> Automatic, 
+                "OptimizePlotMarkers" -> True, "IncludeHighlighting" -> 
+                 "CurrentSet", "HighlightStyle" -> Automatic, 
+                "OptimizePlotMarkers" -> True, "CoordinatesToolOptions" -> 
+                 {"DisplayFunction" -> ({(Exp[#1] & )[#1[[1]]], (Exp[#1] & )[
+                      #1[[2]]]} & ), "CopiedValueFunction" -> 
+                   ({(Exp[#1] & )[#1[[1]]], (Exp[#1] & )[#1[[2]]]} & )}}, 
+              PlotInteractivity :> True, PlotRange -> {{3.785900596341898, 
+                 6.907755278982137}, {-5.646094801410329, 
+                 -2.6793395439498875}}, PlotRangeClipping -> True, 
+              PlotRangePadding -> {{Scaled[0.02], Scaled[0.02]}, 
+                {Scaled[0.02], Scaled[0.05]}}, Ticks -> {Charting`ScaledTicks[
+                 {Log, Exp}, {Log, Exp}, "Nice", WorkingPrecision -> 
+                  15.954589770191003, RotateLabel -> 0], Charting`ScaledTicks[
+                 {Log, Exp}, {Log, Exp}, "Nice", WorkingPrecision -> 
+                  15.954589770191003, RotateLabel -> 0]}, 
+              PlotInteractivity :> True}], FormBox[FormBox[TemplateBox[{
+                "\"(0.1, 0)\"", "\"(-0.2, 0.3)\""}, "PointLegend", 
+               DisplayFunction -> (FormBox[StyleBox[StyleBox[PaneBox[
+                     TagBox[GridBox[{{TagBox[GridBox[{{GraphicsBox[
+                          {{Directive[EdgeForm[Directive[Opacity[0.3], 
+                          GrayLevel[0]]], PointSize[0.5], RGBColor[0.24, 0.6, 
+                          0.8], AbsoluteThickness[2]], {LineBox[{{0, 12.5}, 
+                          {20, 12.5}}]}}, {Directive[EdgeForm[Directive[
+                          Opacity[0.3], GrayLevel[0]]], PointSize[0.5], 
+                          RGBColor[0.24, 0.6, 0.8], AbsoluteThickness[2]], 
+                          {}}}, AspectRatio -> Full, ImageSize -> {20, 12.5}, 
+                          PlotRangePadding -> None, ImagePadding -> 
+                          Automatic, BaselinePosition -> Scaled[
+                          0.18000000000000002] -> Baseline], #1}, 
+                          {GraphicsBox[{{Directive[EdgeForm[Directive[Opacity[
+                          0.3], GrayLevel[0]]], PointSize[0.5], RGBColor[
+                          0.95, 0.627, 0.1425], AbsoluteThickness[2]], 
+                          {LineBox[{{0, 12.5}, {20, 12.5}}]}}, {Directive[
+                          EdgeForm[Directive[Opacity[0.3], GrayLevel[0]]], 
+                          PointSize[0.5], RGBColor[0.95, 0.627, 0.1425], 
+                          AbsoluteThickness[2]], {}}}, AspectRatio -> Full, 
+                          ImageSize -> {20, 12.5}, PlotRangePadding -> None, 
+                          ImagePadding -> Automatic, BaselinePosition -> 
+                          Scaled[0.18000000000000002] -> Baseline], #2}}, 
+                          GridBoxAlignment -> {"Columns" -> {Center, Left}, 
+                          "Rows" -> {{Baseline}}}, AutoDelete -> False, 
+                          GridBoxDividers -> {"Columns" -> {{False}}, 
+                          "Rows" -> {{False}}}, GridBoxItemSize -> 
+                          {"Columns" -> {{All}}, "Rows" -> {{All}}}, 
+                          GridBoxSpacings -> {"Columns" -> {{0.5}}, "Rows" -> 
+                          {{0.8}}}], "Grid"]}}, GridBoxAlignment -> 
+                        {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+                       AutoDelete -> False, GridBoxItemSize -> {"Columns" -> 
+                          {{Automatic}}, "Rows" -> {{Automatic}}}, 
+                       GridBoxSpacings -> {"Columns" -> {{1}}, "Rows" -> 
+                          {{0}}}], "Grid"], Alignment -> Left, 
+                     AppearanceElements -> None, ImageMargins -> {{5, 5}, 
+                       {5, 5}}, ImageSizeAction -> "ResizeToFit"], 
+                    LineIndent -> 0, StripOnInput -> False], {FontFamily -> 
+                     "Arial"}, Background -> Automatic, StripOnInput -> 
+                    False], TraditionalForm] & ), InterpretationFunction :> 
+                (RowBox[{"PointLegend", "[", RowBox[{RowBox[{"{", RowBox[
+                        {RowBox[{"Directive", "[", RowBox[{RowBox[
+                          {"PointSize", "[", "0.012833333333333334`", "]"}], 
+                          ",", TemplateBox[Association["color" -> RGBColor[
+                          0.24, 0.6, 0.8]], "RGBColorSwatchTemplate"], ",", 
+                          RowBox[{"AbsoluteThickness", "[", "2", "]"}]}], 
+                          "]"}], ",", RowBox[{"Directive", "[", RowBox[
+                          {RowBox[{"PointSize", "[", "0.012833333333333334`", 
+                          "]"}], ",", TemplateBox[Association["color" -> 
+                          RGBColor[0.95, 0.627, 0.1425]], 
+                          "RGBColorSwatchTemplate"], ",", RowBox[
+                          {"AbsoluteThickness", "[", "2", "]"}]}], "]"}]}], 
+                       "}"}], ",", RowBox[{"{", RowBox[{#1, ",", #2}], "}"}], 
+                     ",", RowBox[{"LegendMarkers", "\[Rule]", RowBox[
+                        {"{", RowBox[{RowBox[{"{", RowBox[{"False", ",", 
+                          "Automatic"}], "}"}], ",", RowBox[{"{", RowBox[
+                          {"False", ",", "Automatic"}], "}"}]}], "}"}]}], 
+                     ",", RowBox[{"Joined", "\[Rule]", RowBox[{"{", RowBox[
+                          {"True", ",", "True"}], "}"}]}], ",", RowBox[
+                      {"LabelStyle", "\[Rule]", RowBox[{"{", "}"}]}], ",", 
+                     RowBox[{"LegendLayout", "\[Rule]", "\"Column\""}]}], 
+                   "]"}] & ), Editable -> True], TraditionalForm], 
+             TraditionalForm]}, "Legended", DisplayFunction -> 
+            (GridBox[{{TagBox[ItemBox[PaneBox[TagBox[#1, 
+                    "SkipImageSizeLevel"], Alignment -> {Center, Baseline}, 
+                   BaselinePosition -> Baseline], DefaultBaseStyle -> 
+                   "Labeled"], "SkipImageSizeLevel"], ItemBox[#2, 
+                 DefaultBaseStyle -> "LabeledLabel"]}}, GridBoxAlignment -> {
+                "Columns" -> {{Center}}, "Rows" -> {{Center}}}, 
+              AutoDelete -> False, GridBoxItemSize -> Automatic, 
+              BaselinePosition -> {1, 1}] & ), InterpretationFunction -> 
+            (RowBox[{"Legended", "[", RowBox[{#1, ",", RowBox[{"Placed", "[", 
+                   RowBox[{#2, ",", "After"}], "]"}]}], "]"}] & ), 
+           Editable -> True]], "Output", CellLabel -> "Out[1]=", 
+         CellID -> 874383287]}, Open]], 
+     Cell[CellGroupData[{Cell[BoxData[InterpretationBox[
+           Cell["Properties & Relations", "ExampleSection", 
+            ExpressionUUID -> "891c5761-a3ec-274b-80dc-81b578f997ee"], 
+           $Line = 0; ]], "ExampleSection", CellID -> 144148301, 
+         ExpressionUUID -> "8b55c156-238e-ce49-8255-abe9ddb40d6e"], 
+        Cell[TextData[{"For a regular orbit ", 
+           Cell[BoxData[FormBox[FractionBox[RowBox[{"\[Lambda]", "(", "T", 
+                 ")"}], RowBox[{"\[Lambda]", "(", FractionBox["T", "2"], 
+                 ")"}]], TraditionalForm]], "InlineMath"], " is close to ", 
+           Cell[BoxData[FormBox[FractionBox["1", "2"], TraditionalForm]], 
+            "InlineMath"], "; for a chaotic orbit it approaches 1:"}], 
+         "ExampleText", CellID -> 329917878], 
+        Cell[BoxData[{RowBox[{RowBox[{"h", "=", RowBox[{"HenonHeilesModel", 
+                 "[", "]"}]}], ";"}], "\n", RowBox[
+            {RowBox[{"fl", "=", RowBox[{"FiniteTimeLyapunov", "[", 
+                 RowBox[{"h", ",", RowBox[{RowBox[{RowBox[{"SectionState", 
+                         "[", RowBox[{"h", ",", RowBox[{"1", "/", "8"}], ",", 
+                          "\"Y0\"", ",", "#"}], "]"}], "&"}], "/@", 
+                     RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"0.1", ",", 
+                          "0."}], "}"}], ",", RowBox[{"{", RowBox[{RowBox[
+                          {"-", "0.2"}], ",", "0.3"}], "}"}]}], "}"}]}], ",", 
+                   RowBox[{"\"MaxTime\"", "->", "1000."}]}], "]"}]}], ";"}], 
+           "\n", RowBox[{"Map", "[", RowBox[{RowBox[{RowBox[{"{", 
+                   RowBox[{RowBox[{RowBox[{"#", "[", "\"Lyapunov\"", "]"}], 
+                       "/", RowBox[{"#", "[", "\"LyapunovHalf\"", "]"}]}], 
+                     ",", RowBox[{"#", "[", "\"Classification\"", "]"}]}], 
+                   "}"}], "&"}], ",", "fl"}], "]"}]}], "Input", 
+         CellLabel -> "In[1]:=", CellID -> 220393766], 
+        Cell[BoxData[RowBox[{"{", RowBox[{RowBox[{"{", RowBox[
+                 {"0.5853531471418317`", ",", "\"Regular\""}], "}"}], ",", 
+              RowBox[{"{", RowBox[{"1.0331024800843922`", ",", 
+                  "\"Chaotic\""}], "}"}]}], "}"}]], "Output", 
+         CellLabel -> "Out[1]=", CellID -> 438241652]}, Open]], 
+     Cell[CellGroupData[{Cell[BoxData[InterpretationBox[
+           Cell["Possible Issues", "ExampleSection", ExpressionUUID -> 
+             "b33f0458-b1b4-8c45-874c-7aabf43fb278"], $Line = 0; ]], 
+         "ExampleSection", CellID -> 792422119, ExpressionUUID -> 
+          "b82a2883-9ec9-424c-8f08-82725614fdd7"], Cell["Over a short time \
+the exponent of a regular orbit has not decayed yet, so the classification \
+can change with the maximal time:", "ExampleText", CellID -> 371674417], 
+        Cell[BoxData[{RowBox[{RowBox[{"h", "=", RowBox[{"HenonHeilesModel", 
+                 "[", "]"}]}], ";"}], "\n", RowBox[
+            {RowBox[{"st", "=", RowBox[{RowBox[{RowBox[{"SectionState", "[", 
+                     RowBox[{"h", ",", RowBox[{"1", "/", "8"}], ",", 
+                       "\"Y0\"", ",", "#"}], "]"}], "&"}], "/@", 
+                 RowBox[{"Table", "[", RowBox[{RowBox[{"{", RowBox[{"x", ",", 
+                         "0."}], "}"}], ",", RowBox[{"{", RowBox[{"x", ",", 
+                         RowBox[{"-", "0.4"}], ",", "0.4", ",", "0.1"}], 
+                       "}"}]}], "]"}]}]}], ";"}], "\n", 
+           RowBox[{"Table", "[", RowBox[{RowBox[{"Counts", "[", 
+                 RowBox[{"Lookup", "[", RowBox[{RowBox[{"FiniteTimeLyapunov", 
+                       "[", RowBox[{"h", ",", "st", ",", RowBox[
+                          {"\"MaxTime\"", "->", "t"}]}], "]"}], ",", 
+                     "\"Classification\""}], "]"}], "]"}], ",", RowBox[
+                {"{", RowBox[{"t", ",", RowBox[{"{", RowBox[{"50.", ",", 
+                       "1000."}], "}"}]}], "}"}]}], "]"}]}], "Input", 
+         CellLabel -> "In[1]:=", CellID -> 880897830], 
+        Cell[BoxData[RowBox[{"{", RowBox[{RowBox[{"\[LeftAssociation]", 
+                RowBox[{RowBox[{"\"Regular\"", "\[Rule]", "2"}], ",", 
+                  RowBox[{"\"Chaotic\"", "\[Rule]", "7"}]}], 
+                "\[RightAssociation]"}], ",", RowBox[{"\[LeftAssociation]", 
+                RowBox[{RowBox[{"\"Regular\"", "\[Rule]", "7"}], ",", 
+                  RowBox[{"\"Chaotic\"", "\[Rule]", "2"}]}], 
+                "\[RightAssociation]"}]}], "}"}]], "Output", 
+         CellLabel -> "Out[1]=", CellID -> 403324399]}, Open]], 
+     Cell[BoxData[InterpretationBox[Cell["Interactive Examples", 
+         "ExampleSection", ExpressionUUID -> 
+          "13da560f-ab2a-5941-81c0-ae0fe48a7873"], $Line = 0; ]], 
+      "ExampleSection", CellID -> 503510481, ExpressionUUID -> 
+       "88bb0d83-5854-364e-807a-a5787b24ec58"], 
+     Cell[CellGroupData[{Cell[BoxData[InterpretationBox[Cell["Neat Examples", 
+            "ExampleSection", ExpressionUUID -> 
+             "0152690a-b066-4d49-93d7-a1b3517eba47"], $Line = 0; ]], 
+         "ExampleSection", CellID -> 3277197, ExpressionUUID -> 
+          "582670bb-9e7e-5d43-8209-39b86d75042a"], Cell["The distribution of \
+exponents of 600 orbits of the H\[EAcute]non\[Dash]Heiles system at the \
+escape energy:", "ExampleText", CellID -> 468422065], 
+        Cell[BoxData[{RowBox[{RowBox[{"h", "=", RowBox[{"HenonHeilesModel", 
+                 "[", "]"}]}], ";"}], "\n", RowBox[
+            {RowBox[{"fl", "=", RowBox[{RowBox[{"ChaoticFraction", "[", 
+                   RowBox[{"h", ",", RowBox[{"1", "/", "6"}], ",", "600", 
+                     ",", RowBox[{"\"MaxTime\"", "->", "300."}], ",", 
+                     RowBox[{"\"Parallel\"", "->", "False"}]}], "]"}], "[", 
+                 "\"Rows\"", "]"}]}], ";"}], "\n", 
+           RowBox[{"Histogram", "[", RowBox[{RowBox[{"Log10", "[", 
+                 RowBox[{"Cases", "[", RowBox[{RowBox[{"Lookup", "[", 
+                       RowBox[{RowBox[{"Select", "[", RowBox[{"fl", ",", 
+                          RowBox[{RowBox[{RowBox[{"#", "[", 
+                          "\"Classification\"", "]"}], "!=", "\"Escaped\""}], 
+                          "&"}]}], "]"}], ",", "\"Lyapunov\""}], "]"}], ",", 
+                     RowBox[{"_", "?", "Positive"}]}], "]"}], "]"}], ",", 
+               "30", ",", RowBox[{"AxesLabel", "->", RowBox[{"{", 
+                   RowBox[{"\"log10 \[Lambda]\"", ",", "\"count\""}], 
+                   "}"}]}]}], "]"}]}], "Input", CellLabel -> "In[1]:=", 
+         CellID -> 897349461], Cell[BoxData[GraphicsBox[
+           {{Directive[EdgeForm[Directive[Thickness[Small], Opacity[0.66], 
+                RGBColor[0.15000000000000002, 0.12524999999999997, 
+                 0.037500000000000006]]], RGBColor[1., 0.835, 0.25]], 
+             {{}, {Directive[EdgeForm[Directive[Thickness[Small], 
+                  Opacity[0.66], RGBColor[0.15000000000000002, 
+                   0.12524999999999997, 0.037500000000000006]]], 
+                RGBColor[1., 0.835, 0.25]], {{TagBox[TooltipBox[TagBox[
+                    {TagBox[DynamicBox[{FEPrivate`If[CurrentValue[
+                          "MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-2.05, 0}, {-2., 2.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 2] & , 
+                    TagBoxNote -> "2"], StyleBox["2", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[2, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-2., 0}, {-1.95, 1.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 1] & , 
+                    TagBoxNote -> "1"], StyleBox["1", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[1, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-1.95, 0}, {-1.9, 3.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 3] & , 
+                    TagBoxNote -> "3"], StyleBox["3", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[3, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-1.9, 0}, {-1.85, 3.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 3] & , 
+                    TagBoxNote -> "3"], StyleBox["3", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[3, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-1.85, 0}, {-1.8, 6.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 6] & , 
+                    TagBoxNote -> "6"], StyleBox["6", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[6, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-1.8, 0}, {-1.75, 2.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 2] & , 
+                    TagBoxNote -> "2"], StyleBox["2", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[2, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-1.75, 0}, {-1.7, 2.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 2] & , 
+                    TagBoxNote -> "2"], StyleBox["2", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[2, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-1.7, 0}, {-1.65, 1.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 1] & , 
+                    TagBoxNote -> "1"], StyleBox["1", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[1, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-1.65, 0}, {-1.6, 1.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 1] & , 
+                    TagBoxNote -> "1"], StyleBox["1", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[1, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-1.6, 0}, {-1.55, 1.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 1] & , 
+                    TagBoxNote -> "1"], StyleBox["1", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[1, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-1.55, 0}, {-1.5, 1.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 1] & , 
+                    TagBoxNote -> "1"], StyleBox["1", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[1, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-1.5, 0}, {-1.45, 4.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 4] & , 
+                    TagBoxNote -> "4"], StyleBox["4", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[4, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-1.45, 0}, {-1.4, 4.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 4] & , 
+                    TagBoxNote -> "4"], StyleBox["4", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[4, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-1.4, 0}, {-1.35, 6.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 6] & , 
+                    TagBoxNote -> "6"], StyleBox["6", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[6, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-1.35, 0}, {-1.3, 15.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 15] & , 
+                    TagBoxNote -> "15"], StyleBox["15", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[15, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-1.3, 0}, {-1.25, 8.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 8] & , 
+                    TagBoxNote -> "8"], StyleBox["8", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[8, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-1.25, 0}, {-1.2, 8.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 8] & , 
+                    TagBoxNote -> "8"], StyleBox["8", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[8, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-1.2, 0}, {-1.15, 7.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 7] & , 
+                    TagBoxNote -> "7"], StyleBox["7", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[7, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-1.15, 0}, {-1.1, 5.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 5] & , 
+                    TagBoxNote -> "5"], StyleBox["5", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[5, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-1.1, 0}, {-1.05, 11.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 11] & , 
+                    TagBoxNote -> "11"], StyleBox["11", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[11, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-1.05, 0}, {-1., 18.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 18] & , 
+                    TagBoxNote -> "18"], StyleBox["18", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[18, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-1., 0}, {-0.95, 36.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 36] & , 
+                    TagBoxNote -> "36"], StyleBox["36", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[36, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-0.95, 0}, {-0.9, 71.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 71] & , 
+                    TagBoxNote -> "71"], StyleBox["71", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[71, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-0.9, 0}, {-0.85, 143.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 143] & , 
+                    TagBoxNote -> "143"], StyleBox["143", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[143, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-0.85, 0}, {-0.8, 175.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 175] & , 
+                    TagBoxNote -> "175"], StyleBox["175", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[175, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-0.8, 0}, {-0.75, 62.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 62] & , 
+                    TagBoxNote -> "62"], StyleBox["62", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[62, {}], "Tooltip"] & ]}, 
+                {TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[
+                         CurrentValue["MouseOver"], EdgeForm[{GrayLevel[0.5], 
+                          AbsoluteThickness[1.5], Opacity[0.66]}], {}, {}], 
+                        RectangleBox[{-0.75, 0}, {-0.7, 4.}, 
+                         "RoundingRadius" -> 0]}], 
+                      "DelayedMouseEffectStyle"]}, StatusArea[#1, 4] & , 
+                    TagBoxNote -> "4"], StyleBox["4", {}, StripOnInput -> 
+                     False]], Annotation[#1, Style[4, {}], "Tooltip"] & ]}}}, 
+              {}, {}}}, {{}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, 
+             {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}}}, 
+           {AspectRatio -> NCache[GoldenRatio^(-1), 0.6180339887498948], 
+            Axes -> {True, True}, AxesLabel -> {FormBox[TagBox[
+                "\"log10 \[Lambda]\"", HoldForm], TraditionalForm], 
+              FormBox[TagBox["\"count\"", HoldForm], TraditionalForm]}, 
+            AxesOrigin -> {-1.363, 0}, FrameLabel -> {{None, None}, 
+              {None, None}}, FrameTicks -> {{Automatic, Automatic}, 
+              {Automatic, Automatic}}, GridLines -> {None, None}, 
+            GridLinesStyle -> Directive[GrayLevel[0.5, 0.4]], 
+            Method -> {CoordinatesToolOptions -> {"DisplayFunction" -> 
+                 ({Identity[#1[[1]]], Identity[#1[[2]]]} & ), 
+                "CopiedValueFunction" -> ({Identity[#1[[1]]], Identity[
+                    #1[[2]]]} & )}, "AxisPadding" -> Scaled[0.02], 
+              "ChartDefaultStyle" -> {Directive[EdgeForm[{Opacity[1], 
+                   LightDarkSwitched[GrayLevel[0.5], GrayLevel[0.8]]}], 
+                 RGBColor[1, 0.8, 0, 0.8]], Directive[EdgeForm[
+                  {Opacity[0.66], LightDarkSwitched[GrayLevel[0.5], 
+                    GrayLevel[0.7]]}], Opacity[0.7], RGBColor[0., 0.665, 
+                  0.95]], Directive[EdgeForm[{Opacity[0.66], 
+                   LightDarkSwitched[GrayLevel[0.5], GrayLevel[0.7]]}], 
+                 Opacity[0.7], RGBColor[0.375, 0.75, 0.]], Directive[
+                 EdgeForm[{Opacity[0.66], LightDarkSwitched[GrayLevel[0.5], 
+                    GrayLevel[0.7]]}], Opacity[0.7], RGBColor[1., 0.37, 
+                  0.1]], Directive[EdgeForm[{Opacity[0.66], LightDarkSwitched[
+                    GrayLevel[0.5], GrayLevel[0.7]]}], Opacity[0.7], 
+                 RGBColor[0.725, 0.45, 1.]], Directive[EdgeForm[
+                  {Opacity[0.66], LightDarkSwitched[GrayLevel[0.5], 
+                    GrayLevel[0.7]]}], Opacity[0.7], RGBColor[0.85, 0.51, 
+                  0.]], Directive[EdgeForm[{Opacity[0.66], LightDarkSwitched[
+                    GrayLevel[0.5], GrayLevel[0.7]]}], Opacity[0.7], 
+                 RGBColor[0., 0.7, 0.7]], Directive[EdgeForm[{Opacity[0.66], 
+                   LightDarkSwitched[GrayLevel[0.5], GrayLevel[0.7]]}], 
+                 Opacity[0.7], RGBColor[1., 0.4, 0.76]], Directive[
+                 EdgeForm[{Opacity[0.66], LightDarkSwitched[GrayLevel[0.5], 
+                    GrayLevel[0.7]]}], Opacity[0.7], RGBColor[0.64, 0.8, 
+                  0.]], Directive[EdgeForm[{Opacity[0.66], LightDarkSwitched[
+                    GrayLevel[0.5], GrayLevel[0.7]]}], Opacity[0.7], 
+                 RGBColor[1., 0.61, 0.]], Directive[EdgeForm[{Opacity[0.66], 
+                   LightDarkSwitched[GrayLevel[0.5], GrayLevel[0.7]]}], 
+                 Opacity[0.7], RGBColor[0.65, 0.664, 1.]], Directive[
+                 EdgeForm[{Opacity[0.66], LightDarkSwitched[GrayLevel[0.5], 
+                    GrayLevel[0.7]]}], Opacity[0.7], RGBColor[1., 0.5, 0.5]], 
+                Directive[EdgeForm[{Opacity[0.66], LightDarkSwitched[
+                    GrayLevel[0.5], GrayLevel[0.7]]}], Opacity[0.7], 
+                 RGBColor[0.7792381093092542, 0.8593242721122579, 
+                  0.14568974765050105]], Directive[EdgeForm[{Opacity[0.66], 
+                   LightDarkSwitched[GrayLevel[0.5], GrayLevel[0.7]]}], 
+                 Opacity[0.7], RGBColor[0.8795508847078471, 
+                  0.35632892385929255, 0.8609048228736547]], Directive[
+                 EdgeForm[{Opacity[0.66], LightDarkSwitched[GrayLevel[0.5], 
+                    GrayLevel[0.7]]}], Opacity[0.7], RGBColor[
+                  0.15342460575502262, 0.7830599790949564, 
+                  0.6021943875429379]]}, "DefaultBoundaryStyle" -> Automatic, 
+              "DefaultChartBaseStyle" -> Directive[RGBColor[1., 0.835, 
+                 0.25]], "DefaultGraphicsInteraction" -> {"Version" -> 1.2, 
+                "TrackMousePosition" -> {True, False}, "Effects" -> 
+                 {"Highlight" -> {"ratio" -> 2}, "HighlightPoint" -> 
+                   {"ratio" -> 2}, "Droplines" -> {"freeformCursorMode" -> 
+                     True, "placement" -> {"x" -> "All", "y" -> "None"}}}}, 
+              "DefaultPlotStyle" -> Automatic, "DomainPadding" -> Scaled[
+                0.02], "RangePadding" -> Scaled[0.05]}, PlotRange -> 
+             NCache[{{-27/20, -7/10}, {All, All}}, {{-1.35, -0.7}, {All, 
+                All}}], PlotRangePadding -> {{Scaled[0.02], Scaled[0.02]}, 
+              {Scaled[0.02], Scaled[0.05]}}, Ticks -> {Automatic, 
+              Automatic}}]], "Output", CellLabel -> "Out[1]=", 
+         CellID -> 565087314]}, Open]]}, Open]], 
+  Cell[CellGroupData[{Cell["Metadata", "MetadataSection", 
+      CellID -> 736434421, ExpressionUUID -> 
+       "65d89796-b562-7e4d-9ed8-6e15edde88d3"], 
+     Cell[TextData[{"New in: ", Cell["1.0", "HistoryData", CellTags -> "New", 
+         ExpressionUUID -> "788aef08-0b64-de4f-98a3-7ba01cf546f5"], 
+        " | Modified in: ", Cell[" ", "HistoryData", CellTags -> "Modified", 
+         ExpressionUUID -> "97b84dfe-0b42-d546-8cf0-e7d0b4886c99"], 
+        " | Obsolete in: ", Cell[" ", "HistoryData", CellTags -> "Obsolete", 
+         ExpressionUUID -> "ed62ce26-e2f2-a240-a589-e256d23f2c5f"]}], 
+      "History", CellID -> 345443651, ExpressionUUID -> 
+       "589f647d-e8b1-b34e-a0ae-a386c812b1f1"], 
+     Cell[CellGroupData[{Cell[TextData[{"Categorization", 
+           Cell[BoxData[TemplateBox[{"Metadata", Cell[BoxData[FrameBox[
+                  Cell["Metadata such as page URI, context, and type of \
+documentation page.", "MoreInfoText"], BaseStyle -> "IFrameBox"]], 
+                "MoreInfoTextOuter"]}, "MoreInfoOpenerButtonTemplate"]], 
+            ExpressionUUID -> "4448523b-2299-d847-adc7-d2a24f22d632"]}], 
+         "CategorizationSection", CellID -> 958630619, ExpressionUUID -> 
+          "ba478c9c-0d5c-5f41-bc7b-ccfae5ce009a"], Cell["Symbol", 
+         "Categorization", CellLabel -> "Entity Type", CellID -> 624581160, 
+         ExpressionUUID -> "be03cb45-f5b4-4c40-87e1-a45ee57701ba"], 
+        Cell["EChanLopez/EscapeDynamics", "Categorization", 
+         CellLabel -> "Paclet Name", CellID -> 681421212, 
+         ExpressionUUID -> "7aa1a6a0-3f34-f047-bf20-62e5c17c5437"], 
+        Cell["EChanLopez`EscapeDynamics`", "Categorization", 
+         CellLabel -> "Context", CellID -> 244459818, ExpressionUUID -> 
+          "a68b97bf-f670-b140-bb95-f9a114803726"], 
+        Cell["EChanLopez/EscapeDynamics/ref/FiniteTimeLyapunov", 
+         "Categorization", CellLabel -> "URI", CellID -> 453791021, 
+         ExpressionUUID -> "10e33749-897c-6d46-9486-49614a3daf92"]}, 
+       Closed]], Cell[CellGroupData[{Cell["Keywords", "KeywordsSection", 
+         CellID -> 995370450, ExpressionUUID -> 
+          "afbd9cda-3f74-cc4c-91dc-65a82b11cc42"], Cell["Lyapunov exponent", 
+         "Keywords", CellID -> 413206276, ExpressionUUID -> 
+          "cfa43cc4-edc4-7a40-85e5-600f57ed662a"], Cell["chaos indicator", 
+         "Keywords", CellID -> 503690505, ExpressionUUID -> 
+          "3e67a01d-b753-b440-82d9-17c375ccb84f"], Cell["tangent dynamics", 
+         "Keywords", CellID -> 777295738, ExpressionUUID -> 
+          "0b53177b-1d14-ec4d-b5d4-874b02b4be75"], Cell["finite-time", 
+         "Keywords", CellID -> 515497244, ExpressionUUID -> 
+          "9a20bb27-9e60-074b-85d4-4787f928415a"]}, Closed]], 
+     Cell[CellGroupData[{Cell["Syntax Templates", "TemplatesSection", 
+         CellID -> 538753915, ExpressionUUID -> 
+          "fca8d704-2c19-8c4d-a2fc-64d5e4d197b6"], Cell[BoxData[""], 
+         "Template", CellLabel -> "Additional Function Template", 
+         CellID -> 128649171, ExpressionUUID -> 
+          "730e2f7e-699e-5e4e-b36e-63489f476479"], Cell[BoxData[""], 
+         "Template", CellLabel -> "Arguments Pattern", CellID -> 359026399, 
+         ExpressionUUID -> "b8a21277-bcf6-b64a-b8b7-ccd615ad7c69"], 
+        Cell[BoxData[""], "Template", CellLabel -> "Local Variables", 
+         CellID -> 320063064, ExpressionUUID -> 
+          "dfbffdd4-12c6-9d4f-ba4d-4eba3b233787"], Cell[BoxData[""], 
+         "Template", CellLabel -> "Color Equal Signs", CellID -> 329966163, 
+         ExpressionUUID -> "aa3c6164-246d-344b-94d2-966ea498afef"]}, 
+       Closed]]}, Open]]}, WindowSize -> {582.6, 575.4}, 
+ WindowMargins -> {{18, Automatic}, {Automatic, 22.8}}, 
+ TaggingRules -> <|"Paclet" -> "EChanLopez/EscapeDynamics"|>, 
+ FrontEndVersion -> "15.0 para Microsoft Windows (64-bit) (July 2, 2026)", 
+ StyleDefinitions -> FrontEnd`FileName[{"Wolfram"}, 
+   "FunctionPageStylesExt.nb", CharacterEncoding -> "UTF-8"], 
+ ExpressionUUID -> "4cfc289e-e691-9147-8b59-0c80f50a76b2"]

@@ -1,0 +1,744 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     27739,        734]
+NotebookOptionsPosition[     19376,        569]
+NotebookOutlinePosition[     19931,        587]
+CellTagsIndexPosition[     19888,        584]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Escape Dynamics", "GuideTitle",
+ CellID->614102831,ExpressionUUID->"a09f4099-831c-e344-91a4-417f07ee8432"],
+
+Cell["\<\
+EscapeDynamics computes the escape of an electron from Rydberg atoms in \
+dielectric and topological-insulator cavities. It builds the models with \
+their image charges and image dyons, regularizes the Coulomb singularity, \
+integrates many orbits with a compiled fourth-order Runge\[Dash]Kutta engine \
+that tracks the physical time, and turns the results into Poincar\[EAcute] \
+escape maps, finite-time Lyapunov maps and channel statistics. The same \
+engine works for any model that supplies its Hamiltonian, channels and \
+sections, such as the H\[EAcute]non\[Dash]Heiles system.\
+\>", "GuideAbstract",
+ CellID->967664428,ExpressionUUID->"c10e50dd-2016-2447-b0ad-98b28e0f1c55"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["", "GuideFunctionsSection",
+ CellID->434108062,ExpressionUUID->"08c8f22c-75a6-174a-881f-0ec5ab93f28b"],
+
+Cell[CellGroupData[{
+
+Cell["Models", "GuideFunctionsSubsection",
+ CellID->290260273,ExpressionUUID->"b6a9f811-ced6-3d4e-8f94-95f7b9d1f6df"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["RydbergCavityModel",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/RydbergCavityModel"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "b8102da3-b13c-a94c-bce3-cc4847bf57e1"],
+ " \[LongDash] ",
+ "hydrogenlike atom in a dielectric slab, with the image charges of both walls"
+}], "GuideText",
+ CellID->885135324,ExpressionUUID->"53857418-b5ca-1c4e-8523-79511def1f72"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["RydbergSlabModel",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/RydbergSlabModel"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "824dd041-59b3-304d-b9c0-a33f6998f9a0"],
+ " \[LongDash] ",
+ "atom in a slab bounded by dielectrics or topological insulators, complete \
+series of image dyons"
+}], "GuideText",
+ CellID->821276188,ExpressionUUID->"b94590f0-2ee3-9f4f-b8e9-4272257af8ec"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["RydbergSurfaceModel",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/RydbergSurfaceModel"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "a104b18b-cb46-b04c-810e-32af17ae9256"],
+ " \[LongDash] ",
+ "Rydberg atom near the surface of a topological insulator"
+}], "GuideText",
+ CellID->632286699,ExpressionUUID->"d9fb308d-4f8d-024a-a85c-cdf827882530"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["HenonHeilesModel",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/HenonHeilesModel"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "35aa8a76-0836-fd48-8ea2-6395049e1de9"],
+ " \[LongDash] ",
+ "H\[EAcute]non\[Dash]Heiles system with three exits, a test model for the \
+engine"
+}], "GuideText",
+ CellID->479252768,ExpressionUUID->"84319bc0-722d-9f4c-84cf-0d2bb1ae7bae"]
+}, Open  ]],
+
+Cell["\t", "GuideDelimiter",
+ CellID->799332007,ExpressionUUID->"9104dfd7-cda4-4c4d-91d6-a34b58fe66ce"],
+
+Cell[CellGroupData[{
+
+Cell["Regularization and coordinates", "GuideFunctionsSubsection",
+ CellID->825480180,ExpressionUUID->"73a79c9a-d968-694c-a3c8-12d5cd427171"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["SemiparabolicRegularization",
+   BaseStyle->"Link",
+   ButtonData->
+    "paclet:EChanLopez/EscapeDynamics/ref/SemiparabolicRegularization"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "acefccb9-6605-014a-8f88-940a764a101a"],
+ " \[LongDash] ",
+ "Levi-Civita regularization of an axially symmetric Hamiltonian"
+}], "GuideText",
+ CellID->937106571,ExpressionUUID->"2f8b18ee-9c89-b14b-a750-8b42c30951fd"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["SemiparabolicToCylindrical",
+   BaseStyle->"Link",
+   ButtonData->
+    "paclet:EChanLopez/EscapeDynamics/ref/SemiparabolicToCylindrical"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "681b71c3-b902-5740-93ae-3a05b7237f03"],
+ " \[LongDash] ",
+ "convert a semiparabolic state to cylindrical coordinates"
+}], "GuideText",
+ CellID->788162450,ExpressionUUID->"bf49c8f3-1bb2-334d-addb-cc9ad874c9a3"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["CylindricalToSemiparabolic",
+   BaseStyle->"Link",
+   ButtonData->
+    "paclet:EChanLopez/EscapeDynamics/ref/CylindricalToSemiparabolic"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "94c58929-8284-8f4e-92f9-eb7ed53505ff"],
+ " \[LongDash] ",
+ "convert a cylindrical state to semiparabolic coordinates"
+}], "GuideText",
+ CellID->985516328,ExpressionUUID->"0edd4fa8-2454-8147-8ef2-459953f5728e"]
+}, Open  ]],
+
+Cell["\t", "GuideDelimiter",
+ CellID->4299552,ExpressionUUID->"b36eefa2-9194-1a4f-9e1e-731f3ac58987"],
+
+Cell[CellGroupData[{
+
+Cell["Energy landscape and channels", "GuideFunctionsSubsection",
+ CellID->991070922,ExpressionUUID->"a6a3b270-ffb7-654d-9f3b-8b5a1a4ab003"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["AxialCriticalPoints",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/AxialCriticalPoints"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "b27a3975-ea38-5048-a27a-be6e358f4826"],
+ " \[LongDash] ",
+ "saddles of the potential on the symmetry axis"
+}], "GuideText",
+ CellID->292285514,ExpressionUUID->"ef7b7d29-4533-664b-a30e-2ba864eebff0"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["ChannelStructure",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/ChannelStructure"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "741c08a9-f1d1-654e-b2bf-ddf61b5ad76a"],
+ " \[LongDash] ",
+ "which walls are ionization channels and which are open at an energy"
+}], "GuideText",
+ CellID->868628155,ExpressionUUID->"b153b97c-4a4b-534d-b27a-bcc7789e18be"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["EscapeChannels",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/EscapeChannels"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "77311bb9-bd34-6641-9aac-7dd3a103e233"],
+ " \[LongDash] ",
+ "channel conditions used by the integrator"
+}], "GuideText",
+ CellID->120608438,ExpressionUUID->"bbee2583-2bbd-b04e-a0e2-6d0c2fd05ba2"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["HillRegion",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/HillRegion"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "9c2fbc3b-e924-5c41-b110-a41d8c7e5aab"],
+ " \[LongDash] ",
+ "connectivity of the allowed region of the nucleus"
+}], "GuideText",
+ CellID->539423354,ExpressionUUID->"dc5194fd-e593-de42-9234-d94ac06269c3"]
+}, Open  ]],
+
+Cell["\t", "GuideDelimiter",
+ CellID->544000486,ExpressionUUID->"8891c946-364d-ac45-82d7-e719f2f71248"],
+
+Cell[CellGroupData[{
+
+Cell["Escape dynamics", "GuideFunctionsSubsection",
+ CellID->769541137,ExpressionUUID->"d99da6f1-95f6-914a-951b-3aab3154797f"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["CavityInitialConditions",
+   BaseStyle->"Link",
+   ButtonData->
+    "paclet:EChanLopez/EscapeDynamics/ref/CavityInitialConditions"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "107c32a3-2b09-c746-8410-af590bd6248d"],
+ " \[LongDash] ",
+ "reproducible states on an energy shell"
+}], "GuideText",
+ CellID->605505204,ExpressionUUID->"e665ea37-051d-5c40-abe3-005387a65d37"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["EscapeDynamics",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/EscapeDynamics"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "77ffdf9a-4dcf-4640-93bb-137b958628b4"],
+ " \[LongDash] ",
+ "compiled integration of many orbits up to escape"
+}], "GuideText",
+ CellID->403737867,ExpressionUUID->"463a4105-1411-c548-ad3c-b80d9c04e984"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["EscapeStatistics",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/EscapeStatistics"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "c277c14b-a31d-e047-accb-60029e3ed7a7"],
+ " \[LongDash] ",
+ "escaped fraction and channel probabilities over time"
+}], "GuideText",
+ CellID->433953329,ExpressionUUID->"6553ada5-683f-f048-87eb-5b7be2c7f0d8"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["EscapeSurvival",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/EscapeSurvival"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "e522d339-46c4-9c48-85ab-ad8cc76229a9"],
+ " \[LongDash] ",
+ "survival probability from a set of results"
+}], "GuideText",
+ CellID->448921912,ExpressionUUID->"782357b9-9f41-5641-a820-6f5ac297ed84"]
+}, Open  ]],
+
+Cell["\t", "GuideDelimiter",
+ CellID->18599571,ExpressionUUID->"27a71bff-c07d-a64c-822f-29bc2616fa36"],
+
+Cell[CellGroupData[{
+
+Cell["Poincar\[EAcute] sections and maps", "GuideFunctionsSubsection",
+ CellID->734904746,ExpressionUUID->"302ab575-0215-6140-b0d5-f14cda7ecd98"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["SectionGeometry",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/SectionGeometry"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "338f2d68-e3ec-d24b-b1b6-80969c378861"],
+ " \[LongDash] ",
+ "range and boundary of a section at an energy"
+}], "GuideText",
+ CellID->422464845,ExpressionUUID->"5a3516e9-c99a-d54a-b300-8ddc665ab059"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["SectionState",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/SectionState"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "3119fcb0-b2d5-ca45-8fc7-8461d72c3c0c"],
+ " \[LongDash] ",
+ "state of a point of a section"
+}], "GuideText",
+ CellID->349762467,ExpressionUUID->"bfa90bc6-0b05-144d-b0cd-e4253dc48cb8"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["SectionOrbits",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/SectionOrbits"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "d49b106f-ef41-b448-a987-b8803a23c8d6"],
+ " \[LongDash] ",
+ "crossings of a section by individual orbits"
+}], "GuideText",
+ CellID->432969316,ExpressionUUID->"8c538532-29c0-0e42-9dfa-15efa95007ef"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["EscapeMap",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/EscapeMap"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "397f1782-6eb6-6948-97d7-bd152e599509"],
+ " \[LongDash] ",
+ "escape time and channel on a grid of a section"
+}], "GuideText",
+ CellID->554941523,ExpressionUUID->"dbf47817-f9fc-f246-893e-ed6c8e9ca9a5"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["EscapeMapPlot",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/EscapeMapPlot"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "ee1efe2d-8b6d-8c4f-8d0f-d58e84ed6435"],
+ " \[LongDash] ",
+ "draw an escape map"
+}], "GuideText",
+ CellID->481154770,ExpressionUUID->"2bd2f4eb-234f-d54b-b2b2-69175df2709f"]
+}, Open  ]],
+
+Cell["\t", "GuideDelimiter",
+ CellID->120052964,ExpressionUUID->"994dcccd-9ee6-2448-b5d8-25c044186b30"],
+
+Cell[CellGroupData[{
+
+Cell["Chaos indicators", "GuideFunctionsSubsection",
+ CellID->581507947,ExpressionUUID->"26bff1b1-9ff8-b241-9e5c-c6aa9961d33f"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["FiniteTimeLyapunov",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/FiniteTimeLyapunov"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "a874e263-ae17-dd44-96d9-6b08a4587e3b"],
+ " \[LongDash] ",
+ "finite-time maximal Lyapunov exponent and classification"
+}], "GuideText",
+ CellID->839635879,ExpressionUUID->"f43d02f7-a234-4540-b4b6-1cb1ab5f2d54"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["LyapunovMap",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/LyapunovMap"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "1ee5219f-f10c-c14f-bda1-1e6de143a012"],
+ " \[LongDash] ",
+ "Lyapunov exponents on a grid of a section"
+}], "GuideText",
+ CellID->358397003,ExpressionUUID->"7d70bac8-f924-ce41-a1a5-60054c315b51"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["LyapunovMapPlot",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/LyapunovMapPlot"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "a60fb2c2-85d0-a14f-b694-d907c2b38c2c"],
+ " \[LongDash] ",
+ "draw a Lyapunov map"
+}], "GuideText",
+ CellID->556654985,ExpressionUUID->"e5ec5abb-daf4-8d45-bb7c-7d5ceabdedba"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["ChaoticFraction",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/ChaoticFraction"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "87ad5935-2394-0f46-901a-7b42d9e6b97e"],
+ " \[LongDash] ",
+ "fractions of escaped, regular and chaotic orbits"
+}], "GuideText",
+ CellID->319617886,ExpressionUUID->"9ab239d6-88ce-5a4d-8fec-209d263c9f54"]
+}, Open  ]],
+
+Cell["\t", "GuideDelimiter",
+ CellID->122297886,ExpressionUUID->"94ff666a-c268-eb4a-b5a5-d322f95c1a5c"],
+
+Cell[CellGroupData[{
+
+Cell["Image dyons of a slab", "GuideFunctionsSubsection",
+ CellID->448913773,ExpressionUUID->"8724302c-d000-1842-97c9-89eca22d67d8"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["SlabReflection",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/SlabReflection"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "ca7347d4-d135-464f-9573-ed4412a780d3"],
+ " \[LongDash] ",
+ "reflection and transmission of a dyon at a magnetoelectric interface"
+}], "GuideText",
+ CellID->921527226,ExpressionUUID->"b12724ab-0c26-3645-813a-665d21795a33"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["SlabImageDyons",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/SlabImageDyons"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "22061648-ee23-df47-baf8-7479db50bd2a"],
+ " \[LongDash] ",
+ "image series of a charge inside a slab"
+}], "GuideText",
+ CellID->521274934,ExpressionUUID->"15ad970f-36fe-eb4b-a6c8-d7aba0e64b5e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["SlabFields",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/SlabFields"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "22ba6b74-60a2-ee4d-a190-bf7d053a5207"],
+ " \[LongDash] ",
+ "potentials and fields of an image series"
+}], "GuideText",
+ CellID->800737365,ExpressionUUID->"06435115-3cde-f140-9a0f-fc6c4aae2ecb"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["SlabBoundaryResidual",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/SlabBoundaryResidual"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "59368077-ec93-6d44-80b9-442ffe1a91f1"],
+ " \[LongDash] ",
+ "check of the interface conditions"
+}], "GuideText",
+ CellID->337235845,ExpressionUUID->"21e1cf0e-5960-6149-9e21-c40a1f941360"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["SlabAtomPotential",
+   BaseStyle->"Link",
+   ButtonData->"paclet:EChanLopez/EscapeDynamics/ref/SlabAtomPotential"]], 
+  "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "551da04a-935c-6e42-9ebe-4dd6949b7461"],
+ " \[LongDash] ",
+ "potential energy and vector potential of the atomic electron"
+}], "GuideText",
+ CellID->983614987,ExpressionUUID->"80efae64-57aa-7643-bd09-2dc4b9f06e12"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Related Links", "GuideRelatedLinksSection",
+ CellID->318340032,ExpressionUUID->"1a2a53e9-f7c2-e942-a358-8750356b4621"],
+
+Cell[TextData[ButtonBox["A. Mart\[IAcute]n-Ruiz and E. Chan-L\[OAcute]pez, \
+EPL 119 (2017) 53001",
+ BaseStyle->"Hyperlink",
+ ButtonData->{
+   URL["https://doi.org/10.1209/0295-5075/119/53001"], 
+   None}]], "GuideRelatedLinks",
+ CellID->243092591,ExpressionUUID->"e6b6bc6b-8046-934e-bf78-341d989081ca"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",
+ CellID->516350044,ExpressionUUID->"3099e6b0-baaf-ad45-adc7-0673ea1f1117"],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["1.0", "HistoryData",
+  CellTags->"New",ExpressionUUID->"872ac9dc-c63b-954a-9e72-fdc4e0c93df9"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Modified",ExpressionUUID->"61067464-8483-af49-be3b-68aec685cffb"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Obsolete",ExpressionUUID->"5fcc51bd-ece1-624e-b2d0-47c9f1d62baf"]
+}], "History",
+ CellID->590063378,ExpressionUUID->"a8cdae73-7c04-044e-8241-5df1b322e6d7"],
+
+Cell[CellGroupData[{
+
+Cell["Categorization", "CategorizationSection",
+ CellID->329826665,ExpressionUUID->"be51c77e-d581-d342-815d-9948808911ee"],
+
+Cell["Guide", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->647785343,ExpressionUUID->"b26d21d9-17bb-b545-9e42-21e68be078e6"],
+
+Cell["EChanLopez/EscapeDynamics", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->454068637,ExpressionUUID->"97aac918-4801-bb4c-8759-fb2ca6e9796b"],
+
+Cell["EChanLopez`EscapeDynamics`", "Categorization",
+ CellLabel->"Context",
+ CellID->583183415,ExpressionUUID->"745d010c-db6a-c449-973a-1959904e4d9d"],
+
+Cell["EChanLopez/EscapeDynamics/guide/EscapeDynamics", "Categorization",
+ CellLabel->"URI",
+ CellID->976857762,ExpressionUUID->"160ec0a2-89dc-da48-acc5-cf174fc003c3"]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell["Keywords", "KeywordsSection",
+ CellID->947262864,ExpressionUUID->"bfb9c03c-3495-6a47-b3e5-b8d16bd2fa8f"],
+
+Cell["Rydberg atom", "Keywords",
+ CellID->943972204,ExpressionUUID->"ab990ac1-f0fa-6d45-b919-492d86122532"],
+
+Cell["escape dynamics", "Keywords",
+ CellID->122129335,ExpressionUUID->"a21864fd-0ca8-9946-a7be-f9b253b6e941"],
+
+Cell["Poincar\[EAcute] section", "Keywords",
+ CellID->321581812,ExpressionUUID->"1458ee73-4729-3b4f-a0da-1dc1d7171d0a"],
+
+Cell["topological insulator", "Keywords",
+ CellID->723756030,ExpressionUUID->"bab2899c-d3a8-c94d-8356-96e0f0b7061a"],
+
+Cell["image dyons", "Keywords",
+ CellID->480257393,ExpressionUUID->"f607544b-9c95-4440-ab4a-5d24ac848760"],
+
+Cell["Lyapunov exponent", "Keywords",
+ CellID->856903956,ExpressionUUID->"33ac9a0a-1196-d840-9f5f-f06dc8724848"],
+
+Cell["chaotic scattering", "Keywords",
+ CellID->877939436,ExpressionUUID->"26326f66-5dba-c24e-b049-fdad09e0eb55"]
+}, Closed]]
+}, Open  ]]
+},
+WindowSize->{582.6, 575.4},
+WindowMargins->{{279, Automatic}, {Automatic, 40.199999999999996`}},
+TaggingRules-><|"Paclet" -> "EChanLopez/EscapeDynamics"|>,
+FrontEndVersion->"15.0 para Microsoft Windows (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "GuidePageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"ac746af2-b339-6042-824c-6137a5c4328c"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 112, 1, 70, "GuideTitle",ExpressionUUID->"a09f4099-831c-e344-91a4-417f07ee8432",
+ CellID->614102831],
+Cell[691, 25, 692, 10, 70, "GuideAbstract",ExpressionUUID->"c10e50dd-2016-2447-b0ad-98b28e0f1c55",
+ CellID->967664428]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[1420, 40, 108, 1, 70, "GuideFunctionsSection",ExpressionUUID->"08c8f22c-75a6-174a-881f-0ec5ab93f28b",
+ CellID->434108062],
+Cell[CellGroupData[{
+Cell[1553, 45, 117, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"b6a9f811-ced6-3d4e-8f94-95f7b9d1f6df",
+ CellID->290260273],
+Cell[1673, 48, 481, 11, 70, "GuideText",ExpressionUUID->"53857418-b5ca-1c4e-8523-79511def1f72",
+ CellID->885135324],
+Cell[2157, 61, 498, 12, 70, "GuideText",ExpressionUUID->"b94590f0-2ee3-9f4f-b8e9-4272257af8ec",
+ CellID->821276188],
+Cell[2658, 75, 463, 11, 70, "GuideText",ExpressionUUID->"d9fb308d-4f8d-024a-a85c-cdf827882530",
+ CellID->632286699],
+Cell[3124, 88, 482, 12, 70, "GuideText",ExpressionUUID->"84319bc0-722d-9f4c-84cf-0d2bb1ae7bae",
+ CellID->479252768]
+}, Open  ]],
+Cell[3621, 103, 103, 1, 70, "GuideDelimiter",ExpressionUUID->"9104dfd7-cda4-4c4d-91d6-a34b58fe66ce",
+ CellID->799332007],
+Cell[CellGroupData[{
+Cell[3749, 108, 141, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"73a79c9a-d968-694c-a3c8-12d5cd427171",
+ CellID->825480180],
+Cell[3893, 111, 490, 12, 70, "GuideText",ExpressionUUID->"2f8b18ee-9c89-b14b-a750-8b42c30951fd",
+ CellID->937106571],
+Cell[4386, 125, 482, 12, 70, "GuideText",ExpressionUUID->"bf49c8f3-1bb2-334d-addb-cc9ad874c9a3",
+ CellID->788162450],
+Cell[4871, 139, 482, 12, 70, "GuideText",ExpressionUUID->"0edd4fa8-2454-8147-8ef2-459953f5728e",
+ CellID->985516328]
+}, Open  ]],
+Cell[5368, 154, 101, 1, 70, "GuideDelimiter",ExpressionUUID->"b36eefa2-9194-1a4f-9e1e-731f3ac58987",
+ CellID->4299552],
+Cell[CellGroupData[{
+Cell[5494, 159, 140, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"a6a3b270-ffb7-654d-9f3b-8b5a1a4ab003",
+ CellID->991070922],
+Cell[5637, 162, 452, 11, 70, "GuideText",ExpressionUUID->"ef7b7d29-4533-664b-a30e-2ba864eebff0",
+ CellID->292285514],
+Cell[6092, 175, 468, 11, 70, "GuideText",ExpressionUUID->"b153b97c-4a4b-534d-b27a-bcc7789e18be",
+ CellID->868628155],
+Cell[6563, 188, 438, 11, 70, "GuideText",ExpressionUUID->"bbee2583-2bbd-b04e-a0e2-6d0c2fd05ba2",
+ CellID->120608438],
+Cell[7004, 201, 438, 11, 70, "GuideText",ExpressionUUID->"dc5194fd-e593-de42-9234-d94ac06269c3",
+ CellID->539423354]
+}, Open  ]],
+Cell[7457, 215, 103, 1, 70, "GuideDelimiter",ExpressionUUID->"8891c946-364d-ac45-82d7-e719f2f71248",
+ CellID->544000486],
+Cell[CellGroupData[{
+Cell[7585, 220, 126, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"d99da6f1-95f6-914a-951b-3aab3154797f",
+ CellID->769541137],
+Cell[7714, 223, 458, 12, 70, "GuideText",ExpressionUUID->"e665ea37-051d-5c40-abe3-005387a65d37",
+ CellID->605505204],
+Cell[8175, 237, 445, 11, 70, "GuideText",ExpressionUUID->"463a4105-1411-c548-ad3c-b80d9c04e984",
+ CellID->403737867],
+Cell[8623, 250, 453, 11, 70, "GuideText",ExpressionUUID->"6553ada5-683f-f048-87eb-5b7be2c7f0d8",
+ CellID->433953329],
+Cell[9079, 263, 439, 11, 70, "GuideText",ExpressionUUID->"782357b9-9f41-5641-a820-6f5ac297ed84",
+ CellID->448921912]
+}, Open  ]],
+Cell[9533, 277, 102, 1, 70, "GuideDelimiter",ExpressionUUID->"27a71bff-c07d-a64c-822f-29bc2616fa36",
+ CellID->18599571],
+Cell[CellGroupData[{
+Cell[9660, 282, 145, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"302ab575-0215-6140-b0d5-f14cda7ecd98",
+ CellID->734904746],
+Cell[9808, 285, 443, 11, 70, "GuideText",ExpressionUUID->"5a3516e9-c99a-d54a-b300-8ddc665ab059",
+ CellID->422464845],
+Cell[10254, 298, 422, 11, 70, "GuideText",ExpressionUUID->"bfa90bc6-0b05-144d-b0cd-e4253dc48cb8",
+ CellID->349762467],
+Cell[10679, 311, 438, 11, 70, "GuideText",ExpressionUUID->"8c538532-29c0-0e42-9dfa-15efa95007ef",
+ CellID->432969316],
+Cell[11120, 324, 433, 11, 70, "GuideText",ExpressionUUID->"dbf47817-f9fc-f246-893e-ed6c8e9ca9a5",
+ CellID->554941523],
+Cell[11556, 337, 413, 11, 70, "GuideText",ExpressionUUID->"2bd2f4eb-234f-d54b-b2b2-69175df2709f",
+ CellID->481154770]
+}, Open  ]],
+Cell[11984, 351, 103, 1, 70, "GuideDelimiter",ExpressionUUID->"994dcccd-9ee6-2448-b5d8-25c044186b30",
+ CellID->120052964],
+Cell[CellGroupData[{
+Cell[12112, 356, 127, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"26bff1b1-9ff8-b241-9e5c-c6aa9961d33f",
+ CellID->581507947],
+Cell[12242, 359, 461, 11, 70, "GuideText",ExpressionUUID->"f43d02f7-a234-4540-b4b6-1cb1ab5f2d54",
+ CellID->839635879],
+Cell[12706, 372, 432, 11, 70, "GuideText",ExpressionUUID->"7d70bac8-f924-ce41-a1a5-60054c315b51",
+ CellID->358397003],
+Cell[13141, 385, 418, 11, 70, "GuideText",ExpressionUUID->"e5ec5abb-daf4-8d45-bb7c-7d5ceabdedba",
+ CellID->556654985],
+Cell[13562, 398, 447, 11, 70, "GuideText",ExpressionUUID->"9ab239d6-88ce-5a4d-8fec-209d263c9f54",
+ CellID->319617886]
+}, Open  ]],
+Cell[14024, 412, 103, 1, 70, "GuideDelimiter",ExpressionUUID->"94ff666a-c268-eb4a-b5a5-d322f95c1a5c",
+ CellID->122297886],
+Cell[CellGroupData[{
+Cell[14152, 417, 132, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"8724302c-d000-1842-97c9-89eca22d67d8",
+ CellID->448913773],
+Cell[14287, 420, 465, 11, 70, "GuideText",ExpressionUUID->"b12724ab-0c26-3645-813a-665d21795a33",
+ CellID->921527226],
+Cell[14755, 433, 435, 11, 70, "GuideText",ExpressionUUID->"15ad970f-36fe-eb4b-a6c8-d7aba0e64b5e",
+ CellID->521274934],
+Cell[15193, 446, 429, 11, 70, "GuideText",ExpressionUUID->"06435115-3cde-f140-9a0f-fc6c4aae2ecb",
+ CellID->800737365],
+Cell[15625, 459, 442, 11, 70, "GuideText",ExpressionUUID->"21e1cf0e-5960-6149-9e21-c40a1f941360",
+ CellID->337235845],
+Cell[16070, 472, 463, 11, 70, "GuideText",ExpressionUUID->"80efae64-57aa-7643-bd09-2dc4b9f06e12",
+ CellID->983614987]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[16582, 489, 124, 1, 70, "GuideRelatedLinksSection",ExpressionUUID->"1a2a53e9-f7c2-e942-a358-8750356b4621",
+ CellID->318340032],
+Cell[16709, 492, 303, 6, 70, "GuideRelatedLinks",ExpressionUUID->"e6b6bc6b-8046-934e-bf78-341d989081ca",
+ CellID->243092591]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[17049, 503, 110, 1, 70, "MetadataSection",ExpressionUUID->"3099e6b0-baaf-ad45-adc7-0673ea1f1117",
+ CellID->516350044],
+Cell[17162, 506, 474, 11, 70, "History",ExpressionUUID->"a8cdae73-7c04-044e-8241-5df1b322e6d7",
+ CellID->590063378],
+Cell[CellGroupData[{
+Cell[17661, 521, 122, 1, 70, "CategorizationSection",ExpressionUUID->"be51c77e-d581-d342-815d-9948808911ee",
+ CellID->329826665],
+Cell[17786, 524, 133, 2, 70, "Categorization",ExpressionUUID->"b26d21d9-17bb-b545-9e42-21e68be078e6",
+ CellID->647785343],
+Cell[17922, 528, 153, 2, 70, "Categorization",ExpressionUUID->"97aac918-4801-bb4c-8759-fb2ca6e9796b",
+ CellID->454068637],
+Cell[18078, 532, 150, 2, 70, "Categorization",ExpressionUUID->"745d010c-db6a-c449-973a-1959904e4d9d",
+ CellID->583183415],
+Cell[18231, 536, 166, 2, 70, "Categorization",ExpressionUUID->"160ec0a2-89dc-da48-acc5-cf174fc003c3",
+ CellID->976857762]
+}, Closed]],
+Cell[CellGroupData[{
+Cell[18434, 543, 110, 1, 70, "KeywordsSection",ExpressionUUID->"bfb9c03c-3495-6a47-b3e5-b8d16bd2fa8f",
+ CellID->947262864],
+Cell[18547, 546, 107, 1, 70, "Keywords",ExpressionUUID->"ab990ac1-f0fa-6d45-b919-492d86122532",
+ CellID->943972204],
+Cell[18657, 549, 110, 1, 70, "Keywords",ExpressionUUID->"a21864fd-0ca8-9946-a7be-f9b253b6e941",
+ CellID->122129335],
+Cell[18770, 552, 119, 1, 70, "Keywords",ExpressionUUID->"1458ee73-4729-3b4f-a0da-1dc1d7171d0a",
+ CellID->321581812],
+Cell[18892, 555, 116, 1, 70, "Keywords",ExpressionUUID->"bab2899c-d3a8-c94d-8356-96e0f0b7061a",
+ CellID->723756030],
+Cell[19011, 558, 106, 1, 70, "Keywords",ExpressionUUID->"f607544b-9c95-4440-ab4a-5d24ac848760",
+ CellID->480257393],
+Cell[19120, 561, 112, 1, 70, "Keywords",ExpressionUUID->"33ac9a0a-1196-d840-9f5f-f06dc8724848",
+ CellID->856903956],
+Cell[19235, 564, 113, 1, 70, "Keywords",ExpressionUUID->"26326f66-5dba-c24e-b049-fdad09e0eb55",
+ CellID->877939436]
+}, Closed]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+
