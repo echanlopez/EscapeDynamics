@@ -9,8 +9,7 @@ Cell["EChanLopez/EscapeDynamics", "Title",
 
 Cell["\<\
 Escape dynamics of Rydberg atoms in dielectric and topological-insulator \
-cavities, with Poincar\[EAcute] escape maps, finite-time Lyapunov maps and \
-image-dyon fields\
+cavities: Poincar\[EAcute] escape maps and Lyapunov maps\
 \>", "Text",
  Deletable->False,
  CellTags->{
@@ -20783,7 +20782,7 @@ exaggerated strength.\
 }, Open  ]]
 },
 WindowSize->{786, Automatic},
-WindowMargins->{{177.6, Automatic}, {-64.79999999999995, Automatic}},
+WindowMargins->{{177.6, Automatic}, {-79.79999999999995, Automatic}},
 WindowTitle->"EChanLopez/EscapeDynamics | Definition Notebook",
 LightDark->"Light",
 TaggingRules->{
