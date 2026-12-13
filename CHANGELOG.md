@@ -8,6 +8,20 @@ as far as applicable to research software.
 
 ---
 
+## [1.0.1] - 2026-12-13
+**GitHub Release:** v1.0.1 | **Paclet Version:** 1.0.0
+
+### Changed
+- Article notebook `Examples/EscapeDynamics_Article.nb` restyled, with every formula of the text as inline mathematics, and its wording updated for the manuscript in preparation
+- README: ongoing joint project at the Instituto de Ciencias Nucleares (ICN), UNAM
+- Zenodo metadata (`.zenodo.json`) for archival and DOI registration
+
+### Notes
+- **No functional changes relative to v1.0.0**; the attached `.paclet` is the same 1.0.0 build
+- This release exists to archive the software on Zenodo and register its DOI
+
+---
+
 ## [1.0.0] - 2026-12-13
 **GitHub Release:** v1.0.0 | **Paclet Version:** 1.0.0
 
@@ -27,4 +41,5 @@ as far as applicable to research software.
 - Gaussian atomic units by default; the convention of the 2017 EPL letter is available through `"MagneticCoupling" -> 1`
 - Requires Wolfram Language 14.0 or later; developed and tested with 15.0
 
+[1.0.1]: https://github.com/echanlopez/EscapeDynamics/releases/tag/v1.0.1
 [1.0.0]: https://github.com/echanlopez/EscapeDynamics/releases/tag/v1.0.0
