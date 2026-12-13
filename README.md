@@ -317,6 +317,8 @@ ___
 - Parallel evaluation of maps across kernels with the cached compiled integrators
 - Semiclassical observables built on the escape statistics
 
+Work on these directions is already under way in a joint project with **José Alberto Martín Ruiz** at the Instituto de Ciencias Nucleares (ICN), UNAM. Its first results will shape the next release of EscapeDynamics, which will build on the version archived on Zenodo.
+
 ___
 
 ## 📄 License
