@@ -2,7 +2,7 @@ PacletObject[
   <|
     "Name" -> "EChanLopez/EscapeDynamics",
     "PublisherID" -> "EChanLopez",
-    "Version" -> "1.0.0",
+    "Version" -> "1.0.1",
     "WolframVersion" -> "14.0+",
     "PrimaryContext" -> "EChanLopez`EscapeDynamics`",
     "Description" -> "Escape dynamics of Rydberg atoms in dielectric and topological-insulator cavities: Poincar\[EAcute] escape maps and Lyapunov maps",

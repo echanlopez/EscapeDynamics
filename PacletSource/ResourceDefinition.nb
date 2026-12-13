@@ -16240,7 +16240,7 @@ finite-time Lyapunov maps and channel statistics. The headline image shows \
 the exit basins of the H\[EAcute]non\[Dash]Heiles system at ",
  Cell[BoxData[
   FormBox[
-   RowBox[{"E", "=", "0.2`"}], TraditionalForm]], "InlineMath",ExpressionUUID->
+   RowBox[{"E", "=", "0.2"}], TraditionalForm]], "InlineMath",ExpressionUUID->
   "f3843feb-4695-b946-a947-c45a67ed413a"],
  " computed with EscapeMap."
 }], "Text",
@@ -20781,8 +20781,9 @@ exaggerated strength.\
 }, Open  ]]
 }, Open  ]]
 },
-WindowSize->{786, Automatic},
-WindowMargins->{{177.6, Automatic}, {-79.79999999999995, Automatic}},
+WindowSize->{1141.2, Automatic},
+WindowMargins->{{-5.3999999999999995`, 
+  5.400000000000091}, {-20.399999999999977`, Automatic}},
 WindowTitle->"EChanLopez/EscapeDynamics | Definition Notebook",
 LightDark->"Light",
 TaggingRules->{
@@ -20823,7 +20824,8 @@ Fu6DuJJG2H9mK2QZ3X1Y8rjKVdsLU11Qbnfn/Mae/TiO1RZHs2bny+6Vwq5Sfi8TnHKi+1+K4NOh"]\
   "RuntimeConfiguration" -> {
    "Contexts" -> {"PacletResource`", "PacletResource`DefinitionNotebook`"}, 
     "DefaultContentMethod" -> "Tagged", "HintPods" -> True, "LoadingMethod" -> 
-    "Paclet", "PacletName" -> "PacletResource"}},
+    "Paclet", "PacletName" -> "PacletResource"}, "ToolsOpen" -> True, 
+  "StatusMessage" -> "", "SubmissionReviewData" -> {"Review" -> False}},
 CreateCellID->True,
 DynamicEvaluationTimeout->60,
 FrontEndVersion->"15.0 para Microsoft Windows (64-bit) (July 2, 2026)",
@@ -21272,7 +21274,6 @@ VX/aMEEQzrerjFhhelYAzofFB3r8AgApYdcE
 documentation styles\""}, "PrettyTooltipTemplate"], ButtonFunction :> 
               With[{RSNB`nb$ = ButtonNotebook[], RSNB`$cp$ = $ContextPath}, 
                 Quiet[
-                 
                  Block[{$ContextPath = RSNB`$cp$, 
                    ResourceSystemClient`$\
 AsyncronousResourceInformationUpdates = False, 
@@ -21595,6 +21596,7 @@ g2ipRNeYaPw6WuaJlhmra+1oWcXPejruJ+WSuuxs30ojpF5t/jt3ACMerg==
              "\"Insert table with two columns\"" :> 
               With[{RSNB`nb$ = InputNotebook[], RSNB`$cp$ = $ContextPath}, 
                 Quiet[
+                 
                  Block[{$ContextPath = RSNB`$cp$, 
                    ResourceSystemClient`$\
 AsyncronousResourceInformationUpdates = False, 

@@ -8,6 +8,23 @@ as far as applicable to research software.
 
 ---
 
+## [1.0.2] - 2026-12-13
+**GitHub Release:** v1.0.2 (pending) | **Paclet Version:** 1.0.1 (Wolfram Language Paclet Repository update)
+
+### Changed
+- Reference pages: the large graphics of the examples are stored as images, so the pages are much lighter and every page is rendered on the website of the repository (in paclet 1.0.0 only 12 of the 29 reference pages were rendered there)
+- Formulas in the text of the reference pages and of the paclet page no longer carry the precision marks of machine numbers (for example, `E = 0.2` instead of ``E = 0.2` ``)
+- Paclet description shortened to the 128-character limit of the repository
+- Paclet page links to the GitHub repository and to the Zenodo archive; `PacletInfo.wl` declares `SourceControlURL`
+
+### Added
+- Tech note **EscapeDynamics Release Notes** (`PacletSource/Documentation/English/Tutorials/ReleaseNotes.nb`), linked from the guide page, which records the changes between paclet versions in the repository itself
+
+### Notes
+- **No functional changes**: functions, options and results are those of paclet 1.0.0
+
+---
+
 ## [1.0.1] - 2026-12-13
 **GitHub Release:** v1.0.1 | **Paclet Version:** 1.0.0
 
@@ -41,5 +58,6 @@ as far as applicable to research software.
 - Gaussian atomic units by default; the convention of the 2017 EPL letter is available through `"MagneticCoupling" -> 1`
 - Requires Wolfram Language 14.0 or later; developed and tested with 15.0
 
+[1.0.2]: https://github.com/echanlopez/EscapeDynamics/releases/tag/v1.0.2
 [1.0.1]: https://github.com/echanlopez/EscapeDynamics/releases/tag/v1.0.1
 [1.0.0]: https://github.com/echanlopez/EscapeDynamics/releases/tag/v1.0.0

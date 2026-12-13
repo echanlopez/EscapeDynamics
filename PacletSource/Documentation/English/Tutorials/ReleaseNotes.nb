@@ -1,0 +1,248 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     10115,        239]
+NotebookOptionsPosition[      6573,        179]
+NotebookOutlinePosition[      7147,        198]
+CellTagsIndexPosition[      7104,        195]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["EscapeDynamics Release Notes", "Title",ExpressionUUID->"20021068-ed9f-6b4b-9c93-ea1509fa555b"],
+
+Cell["\<\
+This page records the changes between consecutive versions of the paclet \
+EChanLopez/EscapeDynamics, so that every update of the Wolfram Language \
+Paclet Repository has a documented history. The source code, the change log \
+and the archived releases are also available in the GitHub repository and on \
+Zenodo.\
+\>", "Text",ExpressionUUID->"3fe06478-7b9b-034e-a72d-4b51056f07cf"],
+
+Cell[CellGroupData[{
+
+Cell["Version 1.0.1 (December 2026)", "Section",ExpressionUUID->"e13f9790-d793-9e4d-905f-388e29fa5b80"],
+
+Cell["\<\
+Maintenance release. The functions, their options and their results are \
+unchanged; the 15 verification tests give the same results as in version \
+1.0.0.\
+\>", "Text",ExpressionUUID->"859ca61c-d00f-ec4e-a246-065648b4a44f"],
+
+Cell["\<\
+The large graphics produced by the examples of the reference pages are stored \
+as images. This makes the pages much lighter, so that all of them are \
+rendered on the website of the repository; in version 1.0.0 only 12 of the 29 \
+reference pages were rendered there.\
+\>", "Item",ExpressionUUID->"66fda947-e317-e443-900f-9a2a06b7b3ef"],
+
+Cell[TextData[{
+ "Formulas in the text of the reference pages and of the paclet page no \
+longer show on the website the precision mark (a trailing ",
+ StyleBox["`", "InlineCode"],
+ ") of machine numbers; for example, the headline image is now described at ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"E", "=", "0.2`"}], TraditionalForm]], "InlineMath",ExpressionUUID->
+  "9108f24d-f967-b14b-bf1a-721d2e98f1f6"],
+ "."
+}], "Item",ExpressionUUID->"a270ad52-a1c7-174e-ab6a-96f1c4f190eb"],
+
+Cell["\<\
+The paclet description is shortened to fit the 128 characters required by the \
+repository.\
+\>", "Item",ExpressionUUID->"e9996225-4ba0-4d4d-a6d2-c9a3e04e794e"],
+
+Cell["\<\
+The paclet page links to the GitHub repository \
+(github.com/echanlopez/EscapeDynamics) and to the Zenodo archive \
+(doi:10.5281/zenodo.25162767), and the paclet declares its source-control URL.\
+\>", "Item",ExpressionUUID->"7c912c0a-e497-c047-a5fc-982db1007b8b"],
+
+Cell["\<\
+This release-notes page is added and linked from the guide page.\
+\>", "Item",ExpressionUUID->"11abb7e7-d068-3241-a3a1-10ac0cc0c9b0"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Version 1.0.0 (December 2026)", "Section",ExpressionUUID->"25f1ff19-eed1-d74a-8121-ab674c61916d"],
+
+Cell["First public release.", "Text",ExpressionUUID->"4b6dbe10-bf17-e542-aaa2-f359c43baa23"],
+
+Cell["\<\
+Model constructors RydbergCavityModel, RydbergSlabModel, RydbergSurfaceModel \
+and HenonHeilesModel.\
+\>", "Item",ExpressionUUID->"8a19997c-abe9-794d-a2e3-328251b2ac51"],
+
+Cell["\<\
+Levi-Civita (semiparabolic) regularization of axially symmetric Hamiltonians \
+and the coordinate maps SemiparabolicToCylindrical and \
+CylindricalToSemiparabolic.\
+\>", "Item",ExpressionUUID->"26df1bb8-9490-8443-9716-935d89b27a91"],
+
+Cell["\<\
+Compiled fourth-order Runge\[Dash]Kutta escape engine EscapeDynamics, with \
+physical-time tracking, interpolated channel crossings, step reduction near \
+attractive walls and energy monitoring.\
+\>", "Item",ExpressionUUID->"4068574e-d1b7-6840-974d-e3be3c9f4c6e"],
+
+Cell["\<\
+Channel structure, Hill regions, Poincar\[EAcute] sections, escape maps, \
+finite-time Lyapunov maps, chaotic fractions, escape statistics and survival \
+probabilities.\
+\>", "Item",ExpressionUUID->"157c76f7-9702-fe4a-9130-8b9c9f81cf31"],
+
+Cell["\<\
+Reflection matrices, image dyons, fields, interface residuals and the atomic \
+potential of slabs bounded by dielectrics or topological insulators.\
+\>", "Item",ExpressionUUID->"fd18e88c-4b14-b64d-b980-0f45795c66fd"],
+
+Cell["\<\
+Reference pages for the 29 functions, a guide page and a test suite with 15 \
+verification tests.\
+\>", "Item",ExpressionUUID->"c48e35b5-2dfb-b840-a739-db603634868f"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Related Guides", "TutorialMoreAboutSection",ExpressionUUID->"13dee76f-3d3d-5244-8418-9722e889a2cc"],
+
+Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["Escape Dynamics"]], 
+   "paclet:EChanLopez/EscapeDynamics/guide/EscapeDynamics"},
+  "RefLinkPlain",
+  BaseStyle->{"TutorialMoreAbout"}]], "TutorialMoreAbout",ExpressionUUID->\
+"c7633f9d-d853-984b-852d-e17afc4b3d08"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",ExpressionUUID->"141d35f0-f77e-2c4e-b02f-8746016389d0"],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["1.0.1", "HistoryData",
+  CellTags->"New",ExpressionUUID->"55e7fea9-a8c9-0a4d-bdfd-baef48f6953d"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Modified",ExpressionUUID->"b43713b7-7075-0947-87e5-036e408219a9"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Obsolete",ExpressionUUID->"5037bfc8-d945-5d41-9edc-1f361b087a33"]
+}], "History",ExpressionUUID->"ba0f442e-afc5-384a-b1dd-8590e1d9337a"],
+
+Cell[CellGroupData[{
+
+Cell["Categorization", "CategorizationSection",ExpressionUUID->"382a84ad-21db-fb48-ba0e-0d17c4cb5c05"],
+
+Cell["Tech Note", "Categorization",
+ CellLabel->
+  "Entity Type",ExpressionUUID->"40e68617-cd06-a54e-b723-e05cd55fc062"],
+
+Cell["EChanLopez/EscapeDynamics", "Categorization",
+ CellLabel->
+  "Paclet Name",ExpressionUUID->"94f5445c-5fa0-0641-af5b-745e80e1a39c"],
+
+Cell["EChanLopez`EscapeDynamics`", "Categorization",
+ CellLabel->"Context",ExpressionUUID->"ab51b8e5-ee64-a74f-9a71-cc87f3a61ac4"],
+
+Cell["EChanLopez/EscapeDynamics/tutorial/ReleaseNotes", "Categorization",
+ CellLabel->"URI",ExpressionUUID->"e6ca2989-3775-954c-8cb3-a1e8409f52d6"]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell["Keywords", "KeywordsSection",ExpressionUUID->"03ef8be3-394c-d64a-976a-cac80c87f78b"],
+
+Cell["release notes", "Keywords",ExpressionUUID->"2c78c8c3-6208-7844-ba6f-22454a7d8f79"],
+
+Cell["version history", "Keywords",ExpressionUUID->"83a794a4-eedc-bb41-8a67-b89fb4e07e0e"],
+
+Cell["EscapeDynamics", "Keywords",ExpressionUUID->"fbbaa20f-6400-c84b-96fd-14d4c7b57fa2"]
+}, Closed]]
+}, Open  ]]
+},
+WindowSize->{582.6, 575.4},
+WindowMargins->{{279, Automatic}, {Automatic, 40.199999999999996`}},
+TaggingRules-><|"Paclet" -> "EChanLopez/EscapeDynamics"|>,
+FrontEndVersion->"15.0 para Microsoft Windows (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "TechNotePageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"742d3550-537f-cf4a-bfb6-7ad6fac07d61"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 100, 0, 70, "Title",ExpressionUUID->"20021068-ed9f-6b4b-9c93-ea1509fa555b"],
+Cell[679, 24, 392, 6, 70, "Text",ExpressionUUID->"3fe06478-7b9b-034e-a72d-4b51056f07cf"],
+Cell[CellGroupData[{
+Cell[1096, 34, 103, 0, 70, "Section",ExpressionUUID->"e13f9790-d793-9e4d-905f-388e29fa5b80"],
+Cell[1202, 36, 234, 4, 70, "Text",ExpressionUUID->"859ca61c-d00f-ec4e-a246-065648b4a44f"],
+Cell[1439, 42, 347, 5, 70, "Item",ExpressionUUID->"66fda947-e317-e443-900f-9a2a06b7b3ef"],
+Cell[1789, 49, 480, 10, 70, "Item",ExpressionUUID->"a270ad52-a1c7-174e-ab6a-96f1c4f190eb"],
+Cell[2272, 61, 170, 3, 70, "Item",ExpressionUUID->"e9996225-4ba0-4d4d-a6d2-c9a3e04e794e"],
+Cell[2445, 66, 273, 4, 70, "Item",ExpressionUUID->"7c912c0a-e497-c047-a5fc-982db1007b8b"],
+Cell[2721, 72, 143, 2, 70, "Item",ExpressionUUID->"11abb7e7-d068-3241-a3a1-10ac0cc0c9b0"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2901, 79, 103, 0, 70, "Section",ExpressionUUID->"25f1ff19-eed1-d74a-8121-ab674c61916d"],
+Cell[3007, 81, 92, 0, 70, "Text",ExpressionUUID->"4b6dbe10-bf17-e542-aaa2-f359c43baa23"],
+Cell[3102, 83, 179, 3, 70, "Item",ExpressionUUID->"8a19997c-abe9-794d-a2e3-328251b2ac51"],
+Cell[3284, 88, 242, 4, 70, "Item",ExpressionUUID->"26df1bb8-9490-8443-9716-935d89b27a91"],
+Cell[3529, 94, 273, 4, 70, "Item",ExpressionUUID->"4068574e-d1b7-6840-974d-e3be3c9f4c6e"],
+Cell[3805, 100, 247, 4, 70, "Item",ExpressionUUID->"157c76f7-9702-fe4a-9130-8b9c9f81cf31"],
+Cell[4055, 106, 226, 3, 70, "Item",ExpressionUUID->"fd18e88c-4b14-b64d-b980-0f45795c66fd"],
+Cell[4284, 111, 176, 3, 70, "Item",ExpressionUUID->"c48e35b5-2dfb-b840-a739-db603634868f"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4497, 119, 105, 0, 70, "TutorialMoreAboutSection",ExpressionUUID->"13dee76f-3d3d-5244-8418-9722e889a2cc"],
+Cell[4605, 121, 267, 7, 70, "TutorialMoreAbout",ExpressionUUID->"c7633f9d-d853-984b-852d-e17afc4b3d08"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4921, 134, 90, 0, 70, "MetadataSection",ExpressionUUID->"141d35f0-f77e-2c4e-b02f-8746016389d0"],
+Cell[5014, 136, 456, 10, 70, "History",ExpressionUUID->"ba0f442e-afc5-384a-b1dd-8590e1d9337a"],
+Cell[CellGroupData[{
+Cell[5495, 150, 102, 0, 70, "CategorizationSection",ExpressionUUID->"382a84ad-21db-fb48-ba0e-0d17c4cb5c05"],
+Cell[5600, 152, 120, 2, 70, "Categorization",ExpressionUUID->"40e68617-cd06-a54e-b723-e05cd55fc062"],
+Cell[5723, 156, 136, 2, 70, "Categorization",ExpressionUUID->"94f5445c-5fa0-0641-af5b-745e80e1a39c"],
+Cell[5862, 160, 130, 1, 70, "Categorization",ExpressionUUID->"ab51b8e5-ee64-a74f-9a71-cc87f3a61ac4"],
+Cell[5995, 163, 147, 1, 70, "Categorization",ExpressionUUID->"e6ca2989-3775-954c-8cb3-a1e8409f52d6"]
+}, Closed]],
+Cell[CellGroupData[{
+Cell[6179, 169, 90, 0, 70, "KeywordsSection",ExpressionUUID->"03ef8be3-394c-d64a-976a-cac80c87f78b"],
+Cell[6272, 171, 88, 0, 70, "Keywords",ExpressionUUID->"2c78c8c3-6208-7844-ba6f-22454a7d8f79"],
+Cell[6363, 173, 90, 0, 70, "Keywords",ExpressionUUID->"83a794a4-eedc-bb41-8a67-b89fb4e07e0e"],
+Cell[6456, 175, 89, 0, 70, "Keywords",ExpressionUUID->"fbbaa20f-6400-c84b-96fd-14d4c7b57fa2"]
+}, Closed]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+
