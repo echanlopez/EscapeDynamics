@@ -35,7 +35,7 @@ EscapeDynamics turns that physical picture into a reproducible computation:
 $$
 H = \frac{1}{2}\left(p_\rho^{2} + p_z^{2}\right) + V(\rho, z),
 \qquad a = \frac{\varepsilon_2 - \varepsilon_1}{\varepsilon_2 + \varepsilon_1},\quad
-b = \frac{\varepsilon_2 - \varepsilon_3}{\varepsilon_2 + \varepsilon_3},\quad c = a\,b ,
+b = \frac{\varepsilon_2 - \varepsilon_3}{\varepsilon_2 + \varepsilon_3},\quad c = a\mkern3mu b ,
 $$
 
 where $V$ collects the screened Coulomb term, the image charges of the nucleus and the self-image energy of the electron. A wall with a negative reflection coefficient attracts the electron and becomes an ionization channel.
@@ -43,8 +43,8 @@ where $V$ collects the screened Coulomb term, the image charges of the nucleus a
 **Semiparabolic regularization.** With
 
 $$
-\rho = u\,v,\qquad z = \tfrac{1}{2}\left(u^{2} - v^{2}\right),\qquad
-p_u = v\,p_\rho + u\,p_z,\qquad p_v = u\,p_\rho - v\,p_z,\qquad
+\rho = u\mkern3mu v,\qquad z = \tfrac{1}{2}\left(u^{2} - v^{2}\right),\qquad
+p_u = v\mkern3mu p_\rho + u\mkern3mu p_z,\qquad p_v = u\mkern3mu p_\rho - v\mkern3mu p_z,\qquad
 dt = \left(u^{2} + v^{2}\right) d\tau ,
 $$
 
@@ -53,30 +53,30 @@ the product $K = (u^{2} + v^{2})(H - E)$ turns the Coulomb term $-Z/r$ into the 
 **Axion electrodynamics and image dyons.** A topological insulator obeys the constitutive relations
 
 $$
-\mathbf{D} = \varepsilon\,\mathbf{E} + \tilde{\theta}\,\mathbf{B},\qquad
-\mathbf{H} = \frac{\mathbf{B}}{\mu} - \tilde{\theta}\,\mathbf{E},\qquad
-\tilde{\theta} = \frac{\alpha\,\theta}{\pi} .
+\mathbf{D} = \varepsilon\mkern3mu \mathbf{E} + \tilde{\theta}\mkern3mu \mathbf{B},\qquad
+\mathbf{H} = \frac{\mathbf{B}}{\mu} - \tilde{\theta}\mkern3mu \mathbf{E},\qquad
+\tilde{\theta} = \frac{\alpha\mkern3mu \theta}{\pi} .
 $$
 
-At a planar interface a dyon $(q, g)$ is reflected into the dyon $R\,(q, g)^{\top}$ at the mirror point, with $m_i = 1/\mu_i$, $\delta = \tilde\theta_1 - \tilde\theta_2$ and $\Delta = (\varepsilon_1 + \varepsilon_2)(m_1 + m_2) + m_1 m_2 \delta^{2}$:
+At a planar interface a dyon $(q, g)$ is reflected into the dyon $R\mkern3mu (q, g)^{\top}$ at the mirror point, with $m_i = 1/\mu_i$, $\delta = \tilde\theta_1 - \tilde\theta_2$ and $\Delta = (\varepsilon_1 + \varepsilon_2)(m_1 + m_2) + m_1 m_2 \delta^{2}$:
 
 $$
 R = \frac{1}{\Delta}\begin{pmatrix}
-(\varepsilon_1 - \varepsilon_2)(m_1 + m_2) - m_1 m_2 \delta^{2} & 2\,\varepsilon_1 m_1 m_2\,\delta \\
-2\, m_2\,\delta & (\varepsilon_1 + \varepsilon_2)(m_1 - m_2) + m_1 m_2 \delta^{2}
+(\varepsilon_1 - \varepsilon_2)(m_1 + m_2) - m_1 m_2 \delta^{2} & 2\mkern3mu \varepsilon_1 m_1 m_2\mkern3mu \delta \cr
+2\mkern3mu  m_2\mkern3mu \delta & (\varepsilon_1 + \varepsilon_2)(m_1 - m_2) + m_1 m_2 \delta^{2}
 \end{pmatrix}.
 $$
 
-Inside a slab the reflections alternate between the two interfaces and generate two geometric chains of image dyons. The image monopoles add a vector potential $A_\varphi = \rho\,F(\rho, z)$, and with a conserved angular momentum $p_\varphi$ the Hamiltonian of `RydbergSlabModel` reads
+Inside a slab the reflections alternate between the two interfaces and generate two geometric chains of image dyons. The image monopoles add a vector potential $A_\varphi = \rho\mkern3mu F(\rho, z)$, and with a conserved angular momentum $p_\varphi$ the Hamiltonian of `RydbergSlabModel` reads
 
 $$
-H = \frac{1}{2}\left(p_\rho^{2} + p_z^{2}\right) + W(\rho, z) + \frac{p_\varphi^{2}}{2\rho^{2}} + c\,p_\varphi F + \frac{1}{2}\,c^{2}\rho^{2}F^{2},
+H = \frac{1}{2}\left(p_\rho^{2} + p_z^{2}\right) + W(\rho, z) + \frac{p_\varphi^{2}}{2\rho^{2}} + c\mkern3mu p_\varphi F + \frac{1}{2}\mkern3mu c^{2}\rho^{2}F^{2},
 \qquad c = \frac{\alpha}{\sqrt{d}} ,
 $$
 
 in Gaussian atomic units, with $d$ the width of the slab in Bohr radii.
 
-**Chaos and escape indicators.** The finite-time maximal Lyapunov exponent is $\lambda(T) = S(T)/T$, where $S$ accumulates the logarithmic growth of a tangent vector that obeys $\dot{\delta} = J\,\delta$. A trapped orbit is classified as chaotic when
+**Chaos and escape indicators.** The finite-time maximal Lyapunov exponent is $\lambda(T) = S(T)/T$, where $S$ accumulates the logarithmic growth of a tangent vector that obeys $\dot{\delta} = J\mkern3mu \delta$. A trapped orbit is classified as chaotic when
 
 $$
 \lambda(T) > 0.02 \qquad\text{and}\qquad \frac{\lambda(T)}{\lambda(T/2)} > 0.75 ,
