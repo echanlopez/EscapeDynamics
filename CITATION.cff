@@ -20,6 +20,7 @@ authors:
     affiliation: "SECIHTI-DACB-UJAT"
   - family-names: "Martín-Ruiz"
     given-names: "José Alberto"
+    orcid: "https://orcid.org/0000-0001-5308-5448"
     affiliation: "ICN-UNAM, C3-UNAM"
 preferred-citation:
   type: article
@@ -27,8 +28,10 @@ preferred-citation:
   authors:
     - family-names: "Martín-Ruiz"
       given-names: "A."
+      orcid: "https://orcid.org/0000-0001-5308-5448"
     - family-names: "Chan-López"
       given-names: "E."
+      orcid: "https://orcid.org/0009-0003-7712-7907"
   journal: "EPL"
   volume: 119
   start: 53001

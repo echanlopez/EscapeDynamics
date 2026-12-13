@@ -306,8 +306,8 @@ ___
 
 ## 👥 Authors' Contributions Statement
 
-- **Ramón Eduardo Chan López** (SECIHTI-DACB-UJAT): *Original Idea, Conceptualization, Methodology, Software (Lead Architect & Developer), Formal Analysis, Investigation, Writing – Original Draft, Validation, Package Maintenance.*
-- **José Alberto Martín Ruiz** (ICN-UNAM, C3-UNAM): *Conceptualization, Formal Analysis, Software (Package Contributor), Writing – Review & Editing.*
+- **Ramón Eduardo Chan López** (SECIHTI-DACB-UJAT, [ORCID 0009-0003-7712-7907](https://orcid.org/0009-0003-7712-7907)): *Original Idea, Conceptualization, Methodology, Software (Lead Architect & Developer), Formal Analysis, Investigation, Writing – Original Draft, Validation, Package Maintenance.*
+- **José Alberto Martín Ruiz** (ICN-UNAM, C3-UNAM, [ORCID 0000-0001-5308-5448](https://orcid.org/0000-0001-5308-5448)): *Conceptualization, Formal Analysis, Software (Package Contributor), Writing – Review & Editing.*
 
 ___
 

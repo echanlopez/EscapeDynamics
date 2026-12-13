@@ -18780,6 +18780,8 @@ Cell["E. Chan-L\[OAcute]pez, A. Mart\[IAcute]n-Ruiz", \
 "Text",ExpressionUUID->"80f5d8e3-06ae-ce41-8b72-c8a0d1643668"]
 }, Open  ]],
 
+Cell[CellGroupData[{
+
 Cell[TextData[{
  "Source Control Repository",
  Cell[BoxData[
@@ -18809,6 +18811,10 @@ GitHub), you can provide the URL here.", "MoreInfoText"], Background ->
  CellTags->{
   "Source Control Repository", "SourceControlURL", "TemplateCellGroup"},
  CellID->553474780,ExpressionUUID->"012da5c8-55de-654d-a1f4-a0fc90a51822"],
+
+Cell["https://github.com/echanlopez/EscapeDynamics", "Text",
+ CellID->902716453,ExpressionUUID->"dd7be48e-5e23-ca44-a864-ebc30f6c7d81"]
+}, Open  ]],
 
 Cell[CellGroupData[{
 
@@ -19435,6 +19441,18 @@ to the paclet.", "MoreInfoText"], Background -> GrayLevel[0.95], FrameMargins ->
  DefaultNewCellStyle->"Item",
  CellTags->{"Links", "TemplateCellGroup"},
  CellID->690841521,ExpressionUUID->"4df7b497-6ca7-dc4c-af6f-41d3c97b28b3"],
+
+Cell[TextData[ButtonBox["GitHub repository: echanlopez/EscapeDynamics",
+ BaseStyle->"Hyperlink",
+ ButtonData->{
+   URL["https://github.com/echanlopez/EscapeDynamics"], None}]], "Item",
+ CellID->731408265,ExpressionUUID->"f207a7aa-dcf1-564e-82fe-c5443a2adee7"],
+
+Cell[TextData[ButtonBox["Zenodo archive: doi:10.5281/zenodo.25162767",
+ BaseStyle->"Hyperlink",
+ ButtonData->{
+   URL["https://doi.org/10.5281/zenodo.25162767"], None}]], "Item",
+ CellID->618254097,ExpressionUUID->"a8b5e25e-9608-334b-a4ac-e4b517792373"],
 
 Cell[TextData[ButtonBox["EPL 119, 53001 (2017): Rydberg hydrogen atom near a \
 topologically insulating surface",
@@ -20765,7 +20783,7 @@ exaggerated strength.\
 }, Open  ]]
 },
 WindowSize->{786, Automatic},
-WindowMargins->{{177.6, Automatic}, {-34.799999999999955`, Automatic}},
+WindowMargins->{{177.6, Automatic}, {-64.79999999999995, Automatic}},
 WindowTitle->"EChanLopez/EscapeDynamics | Definition Notebook",
 LightDark->"Light",
 TaggingRules->{
@@ -28749,7 +28767,7 @@ GRPf1sw3cDj8VSOm/5G9w5vAHXKt3IZQ/0HDoQHBFwFFwBcEHxR9zQlGcP3o
           Scaled[1], Automatic}, StripOnInput -> False]& )}], 
    Cell[
     StyleData["AttachedMessage"], Deletable -> True, 
-    CellMargins -> {{60, 40}, {15, 5}}]}, FrontEndVersion -> 
+    CellMargins -> {{60, 40}, {15, 5}}]}, Visible -> False, FrontEndVersion -> 
   "15.0 para Microsoft Windows (64-bit) (July 2, 2026)", StyleDefinitions -> 
   "PrivateStylesheetFormatting.nb"],
 ExpressionUUID->"58ee1a41-cc19-ea4f-b7f4-6986f886ff83"

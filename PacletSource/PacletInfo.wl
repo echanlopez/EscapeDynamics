@@ -7,6 +7,7 @@ PacletObject[
     "PrimaryContext" -> "EChanLopez`EscapeDynamics`",
     "Description" -> "Escape dynamics of Rydberg atoms in dielectric and topological-insulator cavities, with Poincar\[EAcute] escape maps, finite-time Lyapunov maps and image-dyon fields",
     "License" -> "MIT",
+    "SourceControlURL" -> "https://github.com/echanlopez/EscapeDynamics",
     "Creator" -> "E. Chan-L\[OAcute]pez, A. Mart\[IAcute]n-Ruiz",
     "Keywords" -> {"Rydberg atom", "escape dynamics", "Poincar\[EAcute] section", "topological insulator", "image dyons", "Lyapunov exponent", "chaos"},
     "Extensions" -> {
