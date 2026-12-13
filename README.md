@@ -53,18 +53,18 @@ the product $K = (u^{2} + v^{2})(H - E)$ turns the Coulomb term $-Z/r$ into the 
 **Axion electrodynamics and image dyons.** A topological insulator obeys the constitutive relations
 
 $$
-\mathbf{D} = \varepsilon\mkern3mu \mathbf{E} + \tilde{\theta}\mkern3mu \mathbf{B},\qquad
-\mathbf{H} = \frac{\mathbf{B}}{\mu} - \tilde{\theta}\mkern3mu \mathbf{E},\qquad
+𝐃 = \varepsilon\mkern3mu 𝐄 + \tilde{\theta}\mkern3mu 𝐁,\qquad
+𝐇 = \frac{𝐁}{\mu} - \tilde{\theta}\mkern3mu 𝐄,\qquad
 \tilde{\theta} = \frac{\alpha\mkern3mu \theta}{\pi} .
 $$
 
 At a planar interface a dyon $(q, g)$ is reflected into the dyon $R\mkern3mu (q, g)^{\top}$ at the mirror point, with $m_i = 1/\mu_i$, $\delta = \tilde\theta_1 - \tilde\theta_2$ and $\Delta = (\varepsilon_1 + \varepsilon_2)(m_1 + m_2) + m_1 m_2 \delta^{2}$:
 
 $$
-R = \frac{1}{\Delta}\begin{pmatrix}
+R = \frac{1}{\Delta}\left(\begin{matrix}
 (\varepsilon_1 - \varepsilon_2)(m_1 + m_2) - m_1 m_2 \delta^{2} & 2\mkern3mu \varepsilon_1 m_1 m_2\mkern3mu \delta \cr
 2\mkern3mu  m_2\mkern3mu \delta & (\varepsilon_1 + \varepsilon_2)(m_1 - m_2) + m_1 m_2 \delta^{2}
-\end{pmatrix}.
+\end{matrix}\right).
 $$
 
 Inside a slab the reflections alternate between the two interfaces and generate two geometric chains of image dyons. The image monopoles add a vector potential $A_\varphi = \rho\mkern3mu F(\rho, z)$, and with a conserved angular momentum $p_\varphi$ the Hamiltonian of `RydbergSlabModel` reads
