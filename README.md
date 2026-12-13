@@ -1,6 +1,7 @@
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Release](https://img.shields.io/github/v/release/echanlopez/EscapeDynamics)
 ![Wolfram Language](https://img.shields.io/badge/Wolfram%20Language-14.0%2B-red.svg)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25162767.svg)](https://doi.org/10.5281/zenodo.25162767)
 
 # EscapeDynamics
 Escape dynamics of Rydberg atoms in dielectric and topological-insulator cavities: regularized integration, Poincaré escape maps, finite-time Lyapunov maps and image dyons.
@@ -9,7 +10,7 @@ Escape dynamics of Rydberg atoms in dielectric and topological-insulator cavitie
 >
 > The same engine accepts any model that supplies its Hamiltonian, its channels and its sections. The Hénon–Heiles system ships with the paclet as a test model, and the magnetoelectric response of topological insulators enters through the reflection and transmission matrices of axion electrodynamics.
 >
-> **Project status:** *Version 1.0.0, research software.* The physical models follow A. Martín-Ruiz and E. Chan-López, *Dynamics of a Rydberg hydrogen atom near a topologically insulating surface*, EPL **119**, 53001 (2017), [doi:10.1209/0295-5075/119/53001](https://doi.org/10.1209/0295-5075/119/53001), and the manuscript *Rydberg hydrogenlike atom in a planar dielectric cavity* (A. Martín-Ruiz and E. Chan-López, in preparation). The paclet has 29 documented functions, a reference guide, an executable article notebook and a test suite.
+> **Project status:** *Version 1.0.1 (paclet 1.0.0), research software archived on Zenodo, [doi:10.5281/zenodo.25162767](https://doi.org/10.5281/zenodo.25162767).* The physical models follow A. Martín-Ruiz and E. Chan-López, *Dynamics of a Rydberg hydrogen atom near a topologically insulating surface*, EPL **119**, 53001 (2017), [doi:10.1209/0295-5075/119/53001](https://doi.org/10.1209/0295-5075/119/53001), and the manuscript *Rydberg hydrogenlike atom in a planar dielectric cavity* (A. Martín-Ruiz and E. Chan-López, in preparation). The paclet has 29 documented functions, a reference guide, an executable article notebook and a test suite.
 
 ___
 
@@ -150,7 +151,7 @@ ___
 
 ```mathematica
 PacletInstall[
-  "https://github.com/echanlopez/EscapeDynamics/releases/download/v1.0.0/EChanLopez__EscapeDynamics-1.0.0.paclet",
+  "https://github.com/echanlopez/EscapeDynamics/releases/download/v1.0.1/EChanLopez__EscapeDynamics-1.0.0.paclet",
   ForceVersionInstall -> True
 ]
 ```
@@ -352,11 +353,15 @@ If you use this software in academic work, please cite the article that defines 
 @software{ChanLopez_EscapeDynamics_2026,
   author    = {Chan-L{\'o}pez, Ram{\'o}n Eduardo and Mart{\'\i}n-Ruiz, Jos{\'e} Alberto},
   title     = {EscapeDynamics: Escape Dynamics of Rydberg Atoms in Dielectric and Topological-Insulator Cavities},
-  version   = {1.0.0},
+  version   = {1.0.1},
   year      = {2026},
-  url       = {https://github.com/echanlopez/EscapeDynamics}
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25162768},
+  url       = {https://doi.org/10.5281/zenodo.25162768}
 }
 ```
+
+To cite every version at once, use the concept DOI [10.5281/zenodo.25162767](https://doi.org/10.5281/zenodo.25162767), which always resolves to the latest release.
 
 ## 📋 Development
 
