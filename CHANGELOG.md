@@ -9,7 +9,7 @@ as far as applicable to research software.
 ---
 
 ## [1.0.2] - 2026-12-13
-**GitHub Release:** v1.0.2 (pending) | **Paclet Version:** 1.0.1 (Wolfram Language Paclet Repository update)
+**GitHub Release:** v1.0.2 | **Paclet Version:** 1.0.1 (Wolfram Language Paclet Repository update)
 
 ### Changed
 - Reference pages: the large graphics of the examples are stored as images, so the pages are much lighter and every page is rendered on the website of the repository (in paclet 1.0.0 only 12 of the 29 reference pages were rendered there)

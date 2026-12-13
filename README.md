@@ -10,7 +10,7 @@ Escape dynamics of Rydberg atoms in dielectric and topological-insulator cavitie
 >
 > The same engine accepts any model that supplies its Hamiltonian, its channels and its sections. The Hénon–Heiles system ships with the paclet as a test model, and the magnetoelectric response of topological insulators enters through the reflection and transmission matrices of axion electrodynamics.
 >
-> **Project status:** *Version 1.0.1 (paclet 1.0.0), research software archived on Zenodo, [doi:10.5281/zenodo.25162767](https://doi.org/10.5281/zenodo.25162767).* The physical models follow A. Martín-Ruiz and E. Chan-López, *Dynamics of a Rydberg hydrogen atom near a topologically insulating surface*, EPL **119**, 53001 (2017), [doi:10.1209/0295-5075/119/53001](https://doi.org/10.1209/0295-5075/119/53001), and the manuscript *Rydberg hydrogenlike atom in a planar dielectric cavity* (A. Martín-Ruiz and E. Chan-López, in preparation). The paclet has 29 documented functions, a reference guide, an executable article notebook and a test suite.
+> **Project status:** *Version 1.0.2 (paclet 1.0.1), research software archived on Zenodo, [doi:10.5281/zenodo.25162767](https://doi.org/10.5281/zenodo.25162767).* The physical models follow A. Martín-Ruiz and E. Chan-López, *Dynamics of a Rydberg hydrogen atom near a topologically insulating surface*, EPL **119**, 53001 (2017), [doi:10.1209/0295-5075/119/53001](https://doi.org/10.1209/0295-5075/119/53001), and the manuscript *Rydberg hydrogenlike atom in a planar dielectric cavity* (A. Martín-Ruiz and E. Chan-López, in preparation). The paclet has 29 documented functions, a reference guide, an executable article notebook and a test suite.
 
 ___
 
@@ -147,11 +147,19 @@ ___
 - Tested on Windows
 
 ## 🚀 Installation
-### Option 1: Install directly from GitHub (recommended)
+### Option 1: Wolfram Language Paclet Repository (recommended)
+
+EscapeDynamics is published in the [Wolfram Language Paclet Repository](https://resources.wolframcloud.com/PacletRepository/resources/EChanLopez/EscapeDynamics/), where its documentation can also be browsed online:
+
+```mathematica
+PacletInstall["EChanLopez/EscapeDynamics"]
+```
+
+### Option 2: Install directly from GitHub
 
 ```mathematica
 PacletInstall[
-  "https://github.com/echanlopez/EscapeDynamics/releases/download/v1.0.1/EChanLopez__EscapeDynamics-1.0.0.paclet",
+  "https://github.com/echanlopez/EscapeDynamics/releases/download/v1.0.2/EChanLopez__EscapeDynamics-1.0.1.paclet",
   ForceVersionInstall -> True
 ]
 ```
@@ -161,7 +169,7 @@ Then load the package:
 Needs["EChanLopez`EscapeDynamics`"]
 ```
 
-### Option 2: Local installation (development)
+### Option 3: Local installation (development)
 
 ```mathematica
 PacletDirectoryLoad["/path/to/EscapeDynamics/PacletSource"];
