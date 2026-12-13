@@ -58,13 +58,16 @@ $$
 \tilde{\theta} = \frac{\alpha\mkern3mu \theta}{\pi} .
 $$
 
-At a planar interface a dyon $(q, g)$ is reflected into the dyon $R\mkern3mu (q, g)^{\top}$ at the mirror point, with $m_i = 1/\mu_i$, $\delta = \tilde\theta_1 - \tilde\theta_2$ and $\Delta = (\varepsilon_1 + \varepsilon_2)(m_1 + m_2) + m_1 m_2 \delta^{2}$:
+At a planar interface a dyon $(q, g)$ is reflected into the dyon $R\mkern3mu (q, g)^{\top}$ at the mirror point. With $m_i = 1/\mu_i$, $\delta = \tilde\theta_1 - \tilde\theta_2$ and $\Delta = (\varepsilon_1 + \varepsilon_2)(m_1 + m_2) + m_1 m_2 \delta^{2}$, the entries of the reflection matrix $R = (R_{ij})$ are
 
 $$
-R = \frac{1}{\Delta}\left(\begin{matrix}
-(\varepsilon_1 - \varepsilon_2)(m_1 + m_2) - m_1 m_2 \delta^{2} & 2\mkern3mu \varepsilon_1 m_1 m_2\mkern3mu \delta \cr
-2\mkern3mu  m_2\mkern3mu \delta & (\varepsilon_1 + \varepsilon_2)(m_1 - m_2) + m_1 m_2 \delta^{2}
-\end{matrix}\right).
+R_{11} = \frac{(\varepsilon_1 - \varepsilon_2)(m_1 + m_2) - m_1 m_2 \delta^{2}}{\Delta},\qquad
+R_{12} = \frac{2\mkern3mu \varepsilon_1 m_1 m_2\mkern3mu \delta}{\Delta},
+$$
+
+$$
+R_{21} = \frac{2\mkern3mu m_2\mkern3mu \delta}{\Delta},\qquad
+R_{22} = \frac{(\varepsilon_1 + \varepsilon_2)(m_1 - m_2) + m_1 m_2 \delta^{2}}{\Delta}.
 $$
 
 Inside a slab the reflections alternate between the two interfaces and generate two geometric chains of image dyons. The image monopoles add a vector potential $A_\varphi = \rho\mkern3mu F(\rho, z)$, and with a conserved angular momentum $p_\varphi$ the Hamiltonian of `RydbergSlabModel` reads
