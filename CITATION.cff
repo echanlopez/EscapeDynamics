@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "EscapeDynamics: Escape Dynamics of Rydberg Atoms in Dielectric and Topological-Insulator Cavities"
-version: 1.0.1
-doi: 10.5281/zenodo.25162768
+version: 1.1.0
+doi: 10.5281/zenodo.25162767
 identifiers:
   - type: doi
     value: 10.5281/zenodo.25162767
@@ -10,7 +10,10 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25162768
     description: Version 1.0.1
-date-released: 2026-12-13
+  - type: doi
+    value: 10.5281/zenodo.25165750
+    description: Version 1.0.2
+date-released: 2026-12-25
 license: MIT
 repository-code: "https://github.com/echanlopez/EscapeDynamics"
 authors:

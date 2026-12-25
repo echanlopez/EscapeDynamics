@@ -1,0 +1,46 @@
+# Convergence tests of the ionized fraction (output of escape_map; k = kappa, zd = detection plane, F = fraction).
+# With zd = -0.99 the image force is too steep for the fixed step: a few orbits have a large energy error, and that plane is not used.
+## grid, s=40
+xi=-1 k=0.600002 g=1.45946e-05 N=150 smax=40 ds=0.01 zd=-0.9 allowed=19000 area=8.214620 F=0.257263 maxErrH=5.55e-10
+xi=-1 k=0.600002 g=1.45946e-05 N=300 smax=40 ds=0.01 zd=-0.9 allowed=75980 area=8.212459 F=0.256883 maxErrH=4.80e-10
+xi=-1 k=0.600002 g=1.45946e-05 N=600 smax=40 ds=0.01 zd=-0.9 allowed=303908 area=8.212134 F=0.256821 maxErrH=4.76e-10
+xi=-1 k=0.600002 g=1.45946e-05 N=1200 smax=40 ds=0.01 zd=-0.9 allowed=1215552 area=8.211594 F=0.256678 maxErrH=5.11e-10
+xi=-1 k=0.600002 g=1.45946e-05 N=2400 smax=40 ds=0.01 zd=-0.9 allowed=4862152 area=8.211499 F=0.256719 maxErrH=7.99e-09
+xi=-0.5 k=0.600002 g=1.45946e-05 N=150 smax=40 ds=0.01 zd=-0.9 allowed=20768 area=8.979012 F=0.527253 maxErrH=1.81e-07
+xi=-0.5 k=0.600002 g=1.45946e-05 N=300 smax=40 ds=0.01 zd=-0.9 allowed=83056 area=8.977283 F=0.527596 maxErrH=5.09e-05
+xi=-0.5 k=0.600002 g=1.45946e-05 N=600 smax=40 ds=0.01 zd=-0.9 allowed=332260 area=8.978256 F=0.527725 maxErrH=6.37e-05
+xi=-0.5 k=0.600002 g=1.45946e-05 N=1200 smax=40 ds=0.01 zd=-0.9 allowed=1328908 area=8.977364 F=0.527856 maxErrH=1.33e-04
+xi=-0.5 k=0.600002 g=1.45946e-05 N=2400 smax=40 ds=0.01 zd=-0.9 allowed=5315588 area=8.977290 F=0.527861 maxErrH=1.11e-04
+xi=-0.5 k=0.800000 g=0.00316228 N=300 smax=40 ds=0.01 zd=-0.9 allowed=82848 area=8.800277 F=0.546181 maxErrH=3.04e-06
+xi=-1 k=0.800000 g=0.00316228 N=300 smax=40 ds=0.01 zd=-0.9 allowed=75972 area=8.069895 F=0.268757 maxErrH=1.40e-06
+xi=-0.5 k=0.800000 g=0.00316228 N=600 smax=40 ds=0.01 zd=-0.9 allowed=331264 area=8.796878 F=0.546277 maxErrH=9.18e-03
+xi=-1 k=0.800000 g=0.00316228 N=600 smax=40 ds=0.01 zd=-0.9 allowed=303852 area=8.068939 F=0.268973 maxErrH=4.17e-05
+xi=-0.5 k=0.800000 g=0.00316228 N=1200 smax=40 ds=0.01 zd=-0.9 allowed=1325144 area=8.797462 F=0.546313 maxErrH=7.82e-03
+xi=-1 k=0.800000 g=0.00316228 N=1200 smax=40 ds=0.01 zd=-0.9 allowed=1215412 area=8.068966 F=0.268949 maxErrH=4.68e-05
+## step
+xi=-0.5 k=0.600002 g=1.45946e-05 N=600 smax=40 ds=0.02 zd=-0.9 allowed=332260 area=8.978256 F=0.527725 maxErrH=8.25e-04
+xi=-0.5 k=0.600002 g=1.45946e-05 N=600 smax=40 ds=0.01 zd=-0.9 allowed=332260 area=8.978256 F=0.527725 maxErrH=6.37e-05
+xi=-0.5 k=0.600002 g=1.45946e-05 N=600 smax=40 ds=0.005 zd=-0.9 allowed=332260 area=8.978256 F=0.527725 maxErrH=4.26e-06
+xi=-0.5 k=0.600002 g=1.45946e-05 N=600 smax=40 ds=0.0025 zd=-0.9 allowed=332260 area=8.978256 F=0.527725 maxErrH=2.71e-07
+## detection
+xi=-1 k=0.600002 g=1.45946e-05 N=600 smax=40 ds=0.0025 zd=-0.7394 allowed=303908 area=8.212134 F=0.256821 maxErrH=1.90e-12
+xi=-0.5 k=0.600002 g=1.45946e-05 N=600 smax=40 ds=0.0025 zd=-0.7394 allowed=332260 area=8.978256 F=0.527840 maxErrH=3.81e-11
+xi=-1 k=0.600002 g=1.45946e-05 N=600 smax=40 ds=0.0025 zd=-0.8 allowed=303908 area=8.212134 F=0.256821 maxErrH=1.90e-12
+xi=-0.5 k=0.600002 g=1.45946e-05 N=600 smax=40 ds=0.0025 zd=-0.8 allowed=332260 area=8.978256 F=0.527798 maxErrH=8.41e-10
+xi=-1 k=0.600002 g=1.45946e-05 N=600 smax=40 ds=0.0025 zd=-0.85 allowed=303908 area=8.212134 F=0.256821 maxErrH=1.90e-12
+xi=-0.5 k=0.600002 g=1.45946e-05 N=600 smax=40 ds=0.0025 zd=-0.85 allowed=332260 area=8.978256 F=0.527749 maxErrH=1.88e-08
+xi=-1 k=0.600002 g=1.45946e-05 N=600 smax=40 ds=0.0025 zd=-0.9 allowed=303908 area=8.212134 F=0.256821 maxErrH=1.90e-12
+xi=-0.5 k=0.600002 g=1.45946e-05 N=600 smax=40 ds=0.0025 zd=-0.9 allowed=332260 area=8.978256 F=0.527725 maxErrH=2.71e-07
+xi=-1 k=0.600002 g=1.45946e-05 N=600 smax=40 ds=0.0025 zd=-0.95 allowed=303908 area=8.212134 F=0.256821 maxErrH=1.90e-12
+xi=-0.5 k=0.600002 g=1.45946e-05 N=600 smax=40 ds=0.0025 zd=-0.95 allowed=332260 area=8.978256 F=0.527719 maxErrH=9.10e-05
+xi=-1 k=0.600002 g=1.45946e-05 N=600 smax=40 ds=0.0025 zd=-0.99 allowed=303908 area=8.212134 F=0.256815 maxErrH=2.25e+03
+xi=-0.5 k=0.600002 g=1.45946e-05 N=600 smax=40 ds=0.0025 zd=-0.99 allowed=332260 area=8.978256 F=0.527707 maxErrH=1.16e+04
+xi=-1 k=0.600002 g=1.45946e-05 N=300 smax=10240 ds=0.02 zd=-0.9 allowed=75980 area=8.212459 F=0.261595 maxErrH=7.80e-09
+xi=-0.5 k=0.600002 g=1.45946e-05 N=300 smax=10240 ds=0.02 zd=-0.9 allowed=83056 area=8.977283 F=0.595995 maxErrH=3.99e-09
+xi=-0.5 k=0.800000 g=0.00316228 N=300 smax=10240 ds=0.02 zd=-0.9 allowed=82848 area=8.800277 F=0.672714 maxErrH=3.85e-09
+xi=-0.5 k=0.800000 g=0 N=300 smax=10240 ds=0.02 zd=-0.9 allowed=82848 area=8.800277 F=0.673643 maxErrH=3.66e-09
+xi=-1 k=0.600002 g=1.45946e-05 N=1200 smax=40 ds=0.02 zd=-0.9 allowed=1222364 area=8.115119 F=0.247907 maxErrH=7.95e-08
+xi=-0.5 k=0.600002 g=1.45946e-05 N=1200 smax=40 ds=0.02 zd=-0.9 allowed=1331184 area=8.837561 F=0.520576 maxErrH=8.79e-04
+xi=-0.5 k=0.600002 g=1.45946e-05 N=150 smax=5120 ds=0.02 zd=-0.9 allowed=20768 area=8.979012 F=0.588261 maxErrH=3.86e-09
+xi=-0.5 k=0.600002 g=1.45946e-05 N=150 smax=5120 ds=0.01 zd=-0.9 allowed=20768 area=8.979012 F=0.588502 maxErrH=2.28e-10
+done

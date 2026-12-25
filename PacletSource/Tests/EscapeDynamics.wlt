@@ -132,3 +132,12 @@ VerificationTest[
   TimeConstraint -> 600,
   TestID -> "Dynamics-Survival"
 ]
+
+(* Companion material. The codes and the data of the article on the ionization channel of a Rydberg atom near a topological
+   insulator travel with the paclet as the asset "RydbergTIIonization"; the test locates it and finds the integrator in C. *)
+VerificationTest[
+  With[{dir = PacletObject["EChanLopez/EscapeDynamics"]["AssetLocation", "RydbergTIIonization"]},
+    FileExistsQ[FileNameJoin[{dir, "src", "escape_map.c"}]]],
+  True,
+  TestID -> "Asset-RydbergTIIonization"
+]

@@ -8,6 +8,25 @@ as far as applicable to research software.
 
 ---
 
+## [1.1.0] - 2026-12-25
+**GitHub Release:** v1.1.0 | **Paclet Version:** 1.1.0
+
+### Added
+- Asset `RydbergTIIonization` (`PacletSource/Assets/RydbergTIIonization`): codes and data of the article *Ionization channel of a Rydberg hydrogen atom near a topologically insulating surface* (E. Chan-López and A. Martín-Ruiz, manuscript in preparation), with a standalone fourth-order symplectic integrator in C (`src/escape_map.c`) for long escape-time maps, the script of the figures and the checks of the saddle point, the phase-space flux and the vibrational island
+
+- Verification test of the asset; the suite now has 16 tests
+
+### Changed
+- Reference page of `RydbergCavityModel`: the notes state the unit of the rescaled energy
+- `CITATION.cff` and the BibTeX entry of the README cite the concept DOI, which resolves to the latest release
+- The GitHub release and the paclet share the same version number
+
+### Notes
+- **No functional changes**: functions, options and results are those of paclet 1.0.1
+- The paclet still does not need a C compiler; it is required only to build the companion program
+
+---
+
 ## [1.0.2] - 2026-12-13
 **GitHub Release:** v1.0.2 | **Paclet Version:** 1.0.1 (Wolfram Language Paclet Repository update)
 
@@ -58,6 +77,7 @@ as far as applicable to research software.
 - Gaussian atomic units by default; the convention of the 2017 EPL letter is available through `"MagneticCoupling" -> 1`
 - Requires Wolfram Language 14.0 or later; developed and tested with 15.0
 
+[1.1.0]: https://github.com/echanlopez/EscapeDynamics/releases/tag/v1.1.0
 [1.0.2]: https://github.com/echanlopez/EscapeDynamics/releases/tag/v1.0.2
 [1.0.1]: https://github.com/echanlopez/EscapeDynamics/releases/tag/v1.0.1
 [1.0.0]: https://github.com/echanlopez/EscapeDynamics/releases/tag/v1.0.0

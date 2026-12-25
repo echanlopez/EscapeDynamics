@@ -10,7 +10,7 @@ Escape dynamics of Rydberg atoms in dielectric and topological-insulator cavitie
 >
 > The same engine accepts any model that supplies its Hamiltonian, its channels and its sections. The Hénon–Heiles system ships with the paclet as a test model, and the magnetoelectric response of topological insulators enters through the reflection and transmission matrices of axion electrodynamics.
 >
-> **Project status:** *Version 1.0.2 (paclet 1.0.1), research software archived on Zenodo, [doi:10.5281/zenodo.25162767](https://doi.org/10.5281/zenodo.25162767).* The physical models follow A. Martín-Ruiz and E. Chan-López, *Dynamics of a Rydberg hydrogen atom near a topologically insulating surface*, EPL **119**, 53001 (2017), [doi:10.1209/0295-5075/119/53001](https://doi.org/10.1209/0295-5075/119/53001), and the manuscript *Rydberg hydrogenlike atom in a planar dielectric cavity* (A. Martín-Ruiz and E. Chan-López, in preparation). The paclet has 29 documented functions, a reference guide, an executable article notebook and a test suite.
+> **Project status:** *Version 1.1.0, research software archived on Zenodo, [doi:10.5281/zenodo.25162767](https://doi.org/10.5281/zenodo.25162767).* The physical models follow A. Martín-Ruiz and E. Chan-López, *Dynamics of a Rydberg hydrogen atom near a topologically insulating surface*, EPL **119**, 53001 (2017), [doi:10.1209/0295-5075/119/53001](https://doi.org/10.1209/0295-5075/119/53001), and the manuscript *Rydberg hydrogenlike atom in a planar dielectric cavity* (A. Martín-Ruiz and E. Chan-López, in preparation). The paclet has 29 documented functions, a reference guide, an executable article notebook and a test suite.
 
 ___
 
@@ -101,7 +101,8 @@ since for a regular orbit $\lambda(T)$ decays like $\log T / T$ and the ratio st
 - **Image dyons** of magnetoelectric slabs, with their fields, the residuals of the interface conditions and the atomic potential
 - Gaussian atomic units by default, and the convention of the 2017 letter through the option `"MagneticCoupling" -> 1`
 - Reference documentation for all 29 functions with Basic Examples, Scope, Applications, Properties & Relations, Possible Issues and Neat Examples, plus a guide page
-- Test suite with 15 verification tests
+- Test suite with 16 verification tests
+- **Companion codes and data** of the study of the ionization channel near a topological insulator, with a standalone symplectic integrator in C for long escape-time maps
 
 ___
 
@@ -143,7 +144,7 @@ ___
 ## 🔧 Minimum Requirements
 
 - Wolfram Language / Mathematica **14.0 or later** (developed and tested with **15.0**)
-- A C compiler is **not** required: the integrators are compiled with `FunctionCompile`
+- A C compiler is **not** required: the integrators are compiled with `FunctionCompile`. It is needed only to build the companion program `escape_map.c`
 - Tested on Windows
 
 ## 🚀 Installation
@@ -159,7 +160,7 @@ PacletInstall["EChanLopez/EscapeDynamics"]
 
 ```mathematica
 PacletInstall[
-  "https://github.com/echanlopez/EscapeDynamics/releases/download/v1.0.2/EChanLopez__EscapeDynamics-1.0.1.paclet",
+  "https://github.com/echanlopez/EscapeDynamics/releases/download/v1.1.0/EChanLopez__EscapeDynamics-1.1.0.paclet",
   ForceVersionInstall -> True
 ]
 ```
@@ -224,6 +225,16 @@ EscapeMapPlot[EscapeMap[sm, -0.4, "Equatorial", 60, "MaxTime" -> 50., "StepSize"
 ```
 
 The executable article `Examples/EscapeDynamics_Article.nb` develops the physics, the mathematics and every computation of the project in a single notebook.
+
+### Companion codes: ionization near a topological insulator
+
+The folder `PacletSource/Assets/RydbergTIIonization` holds the codes and the data of *Ionization channel of a Rydberg hydrogen atom near a topologically insulating surface* (E. Chan-López and A. Martín-Ruiz, manuscript in preparation). It travels with the paclet:
+
+```mathematica
+PacletObject["EChanLopez/EscapeDynamics"]["AssetLocation", "RydbergTIIonization"]
+```
+
+It contains an integrator in C with a fourth-order symplectic scheme for long escape-time maps, the script that draws the figures and the checks of the saddle point, the phase-space flux and the vibrational island. Its [README](PacletSource/Assets/RydbergTIIonization/README.md) explains how to build and run each part.
 
 ## 🖼️ Gallery
 
@@ -326,7 +337,7 @@ ___
 - Parallel evaluation of maps across kernels with the cached compiled integrators
 - Semiclassical observables built on the escape statistics
 
-Work on these directions is already under way in a joint project with **José Alberto Martín Ruiz** at the Instituto de Ciencias Nucleares (ICN), UNAM. Its first results will shape the next release of EscapeDynamics, which will build on the version archived on Zenodo.
+Work on these directions is already under way in a joint project with **José Alberto Martín Ruiz** at the Instituto de Ciencias Nucleares (ICN), UNAM. Its first results will shape a coming release of EscapeDynamics, which will build on the versions archived on Zenodo.
 
 ___
 
@@ -361,15 +372,15 @@ If you use this software in academic work, please cite the article that defines 
 @software{ChanLopez_EscapeDynamics_2026,
   author    = {Chan-L{\'o}pez, Ram{\'o}n Eduardo and Mart{\'\i}n-Ruiz, Jos{\'e} Alberto},
   title     = {EscapeDynamics: Escape Dynamics of Rydberg Atoms in Dielectric and Topological-Insulator Cavities},
-  version   = {1.0.1},
+  version   = {1.1.0},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25162768},
-  url       = {https://doi.org/10.5281/zenodo.25162768}
+  doi       = {10.5281/zenodo.25162767},
+  url       = {https://doi.org/10.5281/zenodo.25162767}
 }
 ```
 
-To cite every version at once, use the concept DOI [10.5281/zenodo.25162767](https://doi.org/10.5281/zenodo.25162767), which always resolves to the latest release.
+This is the concept DOI, which always resolves to the latest release. Each release also has its own DOI, listed on the Zenodo page.
 
 ## 📋 Development
 
