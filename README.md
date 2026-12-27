@@ -2,9 +2,15 @@
 ![Release](https://img.shields.io/github/v/release/echanlopez/EscapeDynamics)
 ![Wolfram Language](https://img.shields.io/badge/Wolfram%20Language-14.0%2B-red.svg)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25162767.svg)](https://doi.org/10.5281/zenodo.25162767)
+[![Wolfram Paclet Repository](https://img.shields.io/badge/Wolfram%20Paclet%20Repository-EChanLopez%2FEscapeDynamics-dd1100.svg?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB2aWV3Qm94PSIwIDAgMTYgMTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI%2BPHBhdGggZD0iTTguMiAxNS40N1Y4LjExbDEuNTktLjkyIDQuNzgtMi43NnY3LjM2Wk0xLjQyIDQuNDMgNi4yMSA3LjJsMS42LjkydjcuMzZMMS40MyAxMS44Wk04IC40Mmw2LjM3IDMuNjhMOS42IDYuODYgOCA3Ljc4bC0xLjYtLjkyTDEuNjQgNC4xWm02Ljg2IDMuNUw4LjEuMDNhLjIuMiAwIDAgMC0uMiAwbC02Ljc2IDMuOWEuMi4yIDAgMCAwLS4xLjE4djcuOGMwIC4wNy4wNC4xNC4xLjE3bDYuNzYgMy45YS4yLjIgMCAwIDAgLjIgMGw2Ljc2LTMuOWEuMi4yIDAgMCAwIC4xLS4xN1Y0LjFhLjIuMiAwIDAgMC0uMS0uMTciIGZpbGw9IiNmNTgxMzQiLz48cGF0aCBkPSJtMS45OCA1LjM4IDUuMjggMy4wNXY2LjFsLTUuMjgtMy4wNVoiIGZpbGw9IiM4ZWFjY2YiLz48cGF0aCBkPSJNMTQuMDIgNS4zOHY2LjFsLTUuMjggMy4wNXYtNi4xWiIgZmlsbD0iI2E5Y2Q5MiIvPjxwYXRoIGQ9Im04IDEuMDUgNS4yOCAzLjA1TDggNy4xNSAyLjcyIDQuMVoiIGZpbGw9IiNiMDk3Y2YiLz48L3N2Zz4%3D)](https://resources.wolframcloud.com/PacletRepository/resources/EChanLopez/EscapeDynamics/)
 
 # EscapeDynamics
 Escape dynamics of Rydberg atoms in dielectric and topological-insulator cavities: regularized integration, Poincaré escape maps, finite-time Lyapunov maps and image dyons.
+
+<p align="center">
+  <a href="https://resources.wolframcloud.com/PacletRepository/resources/EChanLopez/EscapeDynamics/"><img src="https://www.wolframcloud.com/obj/resourcesystem/webresources/PacletRepository/5.0.0/favicon/apple-touch-icon.png" alt="Wolfram Language Paclet Repository" width="64"></a><br>
+  <b>Published in the <a href="https://resources.wolframcloud.com/PacletRepository/resources/EChanLopez/EscapeDynamics/">Wolfram Language Paclet Repository</a></b>
+</p>
 
 > **EscapeDynamics** is a Wolfram Language paclet that computes how the electron of a Rydberg atom leaves a planar cavity. It builds the cavity models with their image charges and **image dyons**, removes the Coulomb singularity of the nucleus with the **Levi-Civita (semiparabolic) regularization**, integrates many orbits with a **compiled fourth-order Runge–Kutta engine** that tracks the physical time and interpolates the crossing of each ionization channel, and turns the results into **Poincaré escape maps**, **finite-time Lyapunov maps** and **channel statistics**.
 >
