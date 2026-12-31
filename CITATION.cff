@@ -20,11 +20,9 @@ authors:
   - family-names: "Chan-López"
     given-names: "Ramón Eduardo"
     orcid: "https://orcid.org/0009-0003-7712-7907"
-    affiliation: "SECIHTI-DACB-UJAT"
   - family-names: "Martín-Ruiz"
     given-names: "José Alberto"
     orcid: "https://orcid.org/0000-0001-5308-5448"
-    affiliation: "ICN-UNAM, C3-UNAM"
 preferred-citation:
   type: article
   title: "Dynamics of a Rydberg hydrogen atom near a topologically insulating surface"
